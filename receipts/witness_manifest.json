@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "witnesses": [
+    {
+      "id": "c4_b21_n31",
+      "family": "c4_book",
+      "s": 21,
+      "statement": "R(C_4, B_21) >= 32",
+      "note": "ER(5) polarity graph (closes R(C_4,B_21)=32 with dual enc1+enc2 cake_lpr UNSAT)",
+      "vertices": 31,
+      "edges": 90,
+      "max_red_cn_any": 1,
+      "max_blue_cn_nonedge": 20,
+      "deg_range": [
+        5,
+        6
+      ],
+      "path": "witnesses/c4_book_21_lower_32.g6",
+      "sha256": "60f27a91f5e7385e5a840b3729cc31184bf44a17e4af7e7a880c6e1583796f8f"
+    },
+    {
+      "id": "c4_b35_n47",
+      "family": "c4_book",
+      "s": 35,
+      "statement": "R(C_4, B_35) >= 48",
+      "note": "C4-free SA/polarity witness (also kernel-verified in C4BookLiLPAndWitnesses.lean)",
+      "vertices": 47,
+      "edges": 142,
+      "max_red_cn_any": 1,
+      "max_blue_cn_nonedge": 34,
+      "deg_range": [
+        6,
+        7
+      ],
+      "path": "witnesses/c4_book_35_lower_48.g6",
+      "sha256": "f2b11ab59c0c27b2068b550f185c07b69eb7cc50dde05c3e51a4168d2014b1d2"
+    },
+    {
+      "id": "c4_b36_n48",
+      "family": "c4_book",
+      "s": 36,
+      "statement": "R(C_4, B_36) >= 49",
+      "note": "C4-free polarity/SA witness (byte-identical to BookMasks.rows36 in C4BookLiLPAndWitnesses.lean)",
+      "vertices": 48,
+      "edges": 145,
+      "max_red_cn_any": 1,
+      "max_blue_cn_nonedge": 35,
+      "deg_range": [
+        6,
+        7
+      ],
+      "path": "witnesses/c4_book_36_lower_49.g6",
+      "sha256": "2aef0dcc827d746a1bbdabc8c77d624458374a4f568f96d6e70dac4640763500"
+    },
+    {
+      "id": "c4_b37_n50",
+      "family": "c4_book",
+      "s": 37,
+      "statement": "R(C_4, B_37) >= 51",
+      "note": "C4-free SA/polarity witness (also kernel-verified in C4BookLiLPAndWitnesses.lean)",
+      "vertices": 50,
+      "edges": 173,
+      "max_red_cn_any": 1,
+      "max_blue_cn_nonedge": 36,
+      "deg_range": [
+        6,
+        7
+      ],
+      "path": "witnesses/c4_book_37_lower_51.g6",
+      "sha256": "63e7f5800f677371bfc8f380587b538e18e3d82ba2f6286299bff82cb22dbc73"
+    },
+    {
+      "id": "c4_b41_n55",
+      "family": "c4_book",
+      "s": 41,
+      "statement": "R(C_4, B_41) >= 56",
+      "note": "C4-free witness closing R(C_4,B_41)=56 (also kernel-verified in C4MersenneAndExact41.lean)",
+      "vertices": 55,
+      "edges": 200,
+      "max_red_cn_any": 1,
+      "max_blue_cn_nonedge": 40,
+      "deg_range": [
+        7,
+        8
+      ],
+      "path": "witnesses/c4_book_41_lower_56.g6",
+      "sha256": "71e1c7fa5c29dfcdfb3dd3d327c81db5e3e48a2170cfe840dbe566b7624abe60"
+    },
+    {
+      "id": "c4_b44_n58",
+      "family": "c4_book",
+      "s": 44,
+      "statement": "R(C_4, B_44) >= 59",
+      "note": "ER(8) polarity deletion witness (matched by algebraic existence proof in C4MersenneAndExact41.lean)",
+      "vertices": 58,
+      "edges": 212,
+      "max_red_cn_any": 1,
+      "max_blue_cn_nonedge": 43,
+      "deg_range": [
+        7,
+        8
+      ],
+      "path": "witnesses/c4_book_44_lower_59.g6",
+      "sha256": "f310e0ea158a9a4ec42e01e2f0ab0dea259b0302ee0eb387f7990c97753f1ab0"
+    },
+    {
+      "id": "c4_b45_n59",
+      "family": "c4_book",
+      "s": 45,
+      "statement": "R(C_4, B_45) >= 60",
+      "note": "ER(8) polarity deletion witness (matched by algebraic existence proof in C4MersenneAndExact41.lean)",
+      "vertices": 59,
+      "edges": 220,
+      "max_red_cn_any": 1,
+      "max_blue_cn_nonedge": 44,
+      "deg_range": [
+        7,
+        8
+      ],
+      "path": "witnesses/c4_book_45_lower_60.g6",
+      "sha256": "95142a701fe72358b72dcad9386113f3d5ed08d2ec696b24212b675c388cd6ee"
+    },
+    {
+      "id": "c4_b46_n60",
+      "family": "c4_book",
+      "s": 46,
+      "statement": "R(C_4, B_46) >= 61",
+      "note": "ER(8) polarity deletion witness (matched by algebraic existence proof in C4MersenneAndExact41.lean)",
+      "vertices": 60,
+      "edges": 228,
+      "max_red_cn_any": 1,
+      "max_blue_cn_nonedge": 45,
+      "deg_range": [
+        7,
+        8
+      ],
+      "path": "witnesses/c4_book_46_lower_61.g6",
+      "sha256": "045a558abaf506d5ebf71a0a309cd1a56952a339fa5f187d0fc2f7c06fd7f554"
+    },
+    {
+      "id": "c4_b210_n240",
+      "family": "c4_book",
+      "s": 210,
+      "statement": "R(C_4, B_210) >= 241",
+      "note": "ER(16) deletion witness for composite Mersenne q=15 closing R(C_4,B_210)=241",
+      "vertices": 240,
+      "edges": 1800,
+      "max_red_cn_any": 1,
+      "max_blue_cn_nonedge": 209,
+      "deg_range": [
+        15,
+        15
+      ],
+      "path": "witnesses/c4_book_210_lower_241.g6",
+      "sha256": "956589f1bc4652d08b2b169e4981d231528b04d9d10ffbebd82a9a74c3ae5237"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-23T16:14:04+00:00",
+  "source_path": "scripts/exact_2block_enum.c",
+  "source_sha256": "cfd52fab80cba143aadad052ae0b3937695c9d483b140cca1aea9659f1287a64",
+  "compile_command": "cc -O3 -std=c99 scripts/exact_2block_enum.c -o exact_2block_enum && ./exact_2block_enum",
+  "self_test_hit_ok": true,
+  "self_test_output": "HIT!! k=10 m=4 s=6 apex=-1 dih=0 A=216 B=806 C=43 (ac_surv=16, 0.00s)",
+  "unsat_symmetry_classes": 13,
+  "open_book_targets_covered": 6,
+  "total_sequential_s": 0.42,
+  "targets_summary": [
+    {
+      "target": "B(7,12)@38",
+      "classes": [
+        "2xZ_19"
+      ],
+      "count": 1
+    },
+    {
+      "target": "B(8,11)@38",
+      "classes": [
+        "2xZ_19"
+      ],
+      "count": 1
+    },
+    {
+      "target": "B(6,12)@36",
+      "classes": [
+        "2xZ_18"
+      ],
+      "count": 1
+    },
+    {
+      "target": "B(9,14)@46",
+      "classes": [
+        "D_23",
+        "2xZ_23"
+      ],
+      "count": 2
+    },
+    {
+      "target": "B(4,12)@31",
+      "classes": [
+        "1+2xZ_15 (apex modes 0,1,2,3)"
+      ],
+      "count": 4
+    },
+    {
+      "target": "B(4,13)@33",
+      "classes": [
+        "1+2xZ_16 (apex modes 0,1,2,3)"
+      ],
+      "count": 4
+    }
+  ],
+  "unsat_outputs": [
+    "EXHAUSTIVE_UNSAT k=19 m=7 s=12 apex=-1 dih=0 (canonA=37, ac_surv=279, 0.01s)",
+    "EXHAUSTIVE_UNSAT k=19 m=8 s=11 apex=-1 dih=0 (canonA=38, ac_surv=371, 0.01s)",
+    "EXHAUSTIVE_UNSAT k=18 m=6 s=12 apex=-1 dih=0 (canonA=97, ac_surv=444, 0.01s)",
+    "EXHAUSTIVE_UNSAT k=23 m=9 s=14 apex=-1 dih=1 (canonA=124, ac_surv=920, 0.19s)",
+    "EXHAUSTIVE_UNSAT k=23 m=9 s=14 apex=-1 dih=0 (canonA=124, ac_surv=920, 0.20s)",
+    "EXHAUSTIVE_UNSAT k=15 m=4 s=12 apex=0 dih=0 (canonA=21, ac_surv=0, 0.00s)",
+    "EXHAUSTIVE_UNSAT k=15 m=4 s=12 apex=1 dih=0 (canonA=14, ac_surv=0, 0.00s)",
+    "EXHAUSTIVE_UNSAT k=15 m=4 s=12 apex=2 dih=0 (canonA=21, ac_surv=57, 0.00s)",
+    "RESULT k=15 m=4 s=12 apex=3 dih=0 -> UNSAT (Goodman empty)",
+    "EXHAUSTIVE_UNSAT k=16 m=4 s=13 apex=0 dih=0 (canonA=30, ac_surv=0, 0.00s)",
+    "EXHAUSTIVE_UNSAT k=16 m=4 s=13 apex=1 dih=0 (canonA=28, ac_surv=0, 0.00s)",
+    "EXHAUSTIVE_UNSAT k=16 m=4 s=13 apex=2 dih=0 (canonA=30, ac_surv=60, 0.00s)",
+    "RESULT k=16 m=4 s=13 apex=3 dih=0 -> UNSAT (Goodman empty)"
+  ]
+}

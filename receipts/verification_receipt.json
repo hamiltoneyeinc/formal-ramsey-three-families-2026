@@ -1,0 +1,778 @@
+{
+  "schema_version": "1.0",
+  "timestamp_utc": "2026-12-23T16:14:04+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "standard_axioms_only": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorry_count": 0,
+  "admit_count": 0,
+  "native_decide_count": 0,
+  "custom_axiom_count": 0,
+  "warning_count": 0,
+  "leanchecker_all_rc0": true,
+  "counts": {
+    "new_lean_modules": 45,
+    "new_lean_files": 70,
+    "base_lean_files": 9,
+    "total_staged_lean_files": 79,
+    "part1_lean_modules": 17,
+    "part2_lean_modules": 16,
+    "part3_lean_modules": 12,
+    "explicit_c4_g6_witnesses": 9,
+    "c4_b21_dual_cake_lpr_encodings": 2,
+    "c4_b21_leaves_per_encoding": 15,
+    "part3_unconditional_world_records": 11,
+    "part3_unconditional_beyond_rg_table": 10,
+    "part3_conditional_world_records": 3,
+    "part3_conditional_beyond_rg_table": 3,
+    "part3_disclosed_tied_or_dominated": 20,
+    "part2_c99_2block_unsat_classes": 13,
+    "part2_c99_2block_targets": 6
+  },
+  "leaps_head_sha_checked": "22e9f80d262db710717d876bfe548e08340c7a94",
+  "ramseygraphs_cells_checked": 301,
+  "lakefile_sha256": "feae56ca61a0874ebee999b4e4eeb287f9a6b22f552d527d0aa8c1eb03895e81",
+  "receipt_sha256s": {
+    "receipts/witness_manifest.json": "ce4616a5923a35d96759d1124fd87b29a501d865c76b6be9d31181b043acd6c3",
+    "receipts/c4_b21_enc1_unsat_receipt.json": "fad111a5f69dc9fa79f37751491d91d282fa45d6e70efe0bae24699be55c41bb",
+    "receipts/c4_b21_enc2_dual_receipt.json": "0d35b3dc9ca145dee0375ecea108434ffb7c398a8ed206fe561a9118648d23d1",
+    "receipts/exact_2block_nonexistence_receipt.json": "bb6b0c26f8f3926c4138346d1b6b2417c6f97beba7f3d62d622a579ccd3a04a9",
+    "scripts/exact_2block_enum.c": "cfd52fab80cba143aadad052ae0b3937695c9d483b140cca1aea9659f1287a64"
+  },
+  "pdf_pages": {
+    "unified_compendium": 8,
+    "part1": 3,
+    "part2": 3,
+    "part3": 3
+  },
+  "live_master_and_new_checks": [
+    {
+      "module": "C4Paper1MasterSynthesis",
+      "leanchecker_rc": 0,
+      "axioms_checked": 4,
+      "unexpected_axioms": [],
+      "observed_axioms": {
+        "paper1_c4_book_master_summary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "r_c4_b21_eq_32_of_14_leaves_and_8_l4_cubes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "r_c4_b2_eq_7": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "r_c4_b3_eq_9": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "module": "BookPaper2MasterSynthesis",
+      "leanchecker_rc": 0,
+      "axioms_checked": 1,
+      "unexpected_axioms": [],
+      "observed_axioms": {
+        "paper2_book_master_summary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "module": "ClassicalR5_26AndPaper3Synthesis",
+      "leanchecker_rc": 0,
+      "axioms_checked": 2,
+      "unexpected_axioms": [],
+      "observed_axioms": {
+        "paper3_unconditional_master_summary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "paper3_conditional_master_summary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "module": "C4Q11DeepObstructions",
+      "leanchecker_rc": 0,
+      "axioms_checked": 17,
+      "unexpected_axioms": [],
+      "observed_axioms": {
+        "q11_defect_pairing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_odd_defect_triangles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_short_neighbor_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_defect_triangle_parameters": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_unequal_cycle_edges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_defect_cycle_classification": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_even_cycle_count_even": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_no_five_or_seven_cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_triple_quotient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_mates_unique_intermediate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_lift_of_graph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_iff_triple_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_signed_twenty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_quotient_degree_le_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_all_triangles_srg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_complemented_path": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "q11_signed_groups": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "module": "BookWitnessChecker",
+      "leanchecker_rc": 0,
+      "axioms_checked": 2,
+      "unexpected_axioms": [],
+      "observed_axioms": {
+        "BookWitnessChecker.bookGraph_of_check": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "BookWitnessChecker.c5_book_1_1_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "module": "OddGap6Exact41And49",
+      "leanchecker_rc": 0,
+      "axioms_checked": 13,
+      "unexpected_axioms": [],
+      "observed_axioms": {
+        "UniversalCompass.BookGraph.three_low_edge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.gap6_kernel_trace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.clean_loss_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.five_two_degrees": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.clean_thin_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.clean_energy_window": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.odd_loss_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.three_no_isolated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.forty_one_three_exclusion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.red_residue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.forty_nine_three_red": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.forty_one_remaining": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "UniversalCompass.BookGraph.forty_nine_remaining": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "lean_files": [
+    {
+      "path": "lean/InfiniteC4Books.lean",
+      "role": "base_c4",
+      "bytes": 34303,
+      "sha256": "10d7f30399f55fae3453362fd59744a191a114a6826218fe892316648757d5bb"
+    },
+    {
+      "path": "lean/C4OddBooks.lean",
+      "role": "base_c4",
+      "bytes": 42743,
+      "sha256": "0808e3159f30b15d57f4d00300b37e745bc5becb144ad7727dee3c0ce7c45f84"
+    },
+    {
+      "path": "lean/C4RegularParity.lean",
+      "role": "base_c4",
+      "bytes": 17009,
+      "sha256": "d047b92c352f8af671de20627594452958525edada02a12c46c428f59112db52"
+    },
+    {
+      "path": "lean/UniversalRamsey.lean",
+      "role": "base_book",
+      "bytes": 70698,
+      "sha256": "5df0aea4ed38104800c819053a265e9c26f384b53c2488860f9122b8355abc73"
+    },
+    {
+      "path": "lean/ParametricBookUniform.lean",
+      "role": "base_book",
+      "bytes": 19972,
+      "sha256": "75f77c5912d5739722275073de35cd9cdb5ea8494dea7cf343e426ba9ec91306"
+    },
+    {
+      "path": "lean/ClassicalCopyLifts.lean",
+      "role": "base_classical",
+      "bytes": 33792,
+      "sha256": "9ce8a085d6d22ce81d31f33efba86605f664dce4fa6aa765a4f32d9b6b56e8fe"
+    },
+    {
+      "path": "lean/PentagonDeletion.lean",
+      "role": "base_classical",
+      "bytes": 18162,
+      "sha256": "76378947ac8489160885049474e0c31ceb6bd102e76cd88c40fa125404a290c4"
+    },
+    {
+      "path": "lean/Gap6ClosureOdd.lean",
+      "role": "base_book",
+      "bytes": 39133,
+      "sha256": "c243242008e0645251bdfc46391b70104f958f137b26ca7896bcda431cc48be1"
+    },
+    {
+      "path": "lean/Gap6ClosureOddV2.lean",
+      "role": "base_book",
+      "bytes": 95157,
+      "sha256": "bdc66b27af54d41f521a809c4f4de27dc220d40f24a5dfb3fdd8c0dc7b4c5186"
+    },
+    {
+      "path": "lean/AllGapBookRegular.lean",
+      "role": "part2_book",
+      "bytes": 39708,
+      "sha256": "8ea1ccf3faf5a282e091fe6b3c90e9e49021a4b033000173edb789bc90a9435d"
+    },
+    {
+      "path": "lean/AntiHeptagonDeletion.lean",
+      "role": "part3_classical",
+      "bytes": 37515,
+      "sha256": "104f1b3e6c1fd2e947947c21583d136962604939b74b35fb8d875ab855b29796"
+    },
+    {
+      "path": "lean/BookB1ExactTheorem.lean",
+      "role": "part2_book",
+      "bytes": 10853,
+      "sha256": "88a2bc754e3cd2b21417f21350b9f3da0a872834b61376e6fc54349adf3b36f0"
+    },
+    {
+      "path": "lean/BookB314NeighborhoodStructure.lean",
+      "role": "part2_book",
+      "bytes": 30839,
+      "sha256": "5ed759881c633160757c5a51ea2fd7e1a789ffd11540fb03266cbd4d6008655d"
+    },
+    {
+      "path": "lean/BookGeneralGapRegular.lean",
+      "role": "part2_book",
+      "bytes": 35800,
+      "sha256": "696cb5e00733a32f14e91bf23fc0b5b86d224a8774c0458264520d914e810578"
+    },
+    {
+      "path": "lean/BookGeneralBoundsAndExactTable.lean",
+      "role": "part2_book",
+      "bytes": 6757,
+      "sha256": "9308c5dd5cb523a635af5d409f7c154d81fb6c4e90ad4d2998bd23ff74484620"
+    },
+    {
+      "path": "lean/BookPaleyExactFamilies.lean",
+      "role": "part2_book",
+      "bytes": 15961,
+      "sha256": "4d8b768d1c21d8d26aae0c26149bfee1f4123875a1956de7dc723b11f35ca076"
+    },
+    {
+      "path": "lean/BookPaper2MasterSynthesis.lean",
+      "role": "part2_book",
+      "bytes": 23521,
+      "sha256": "990816ed5cee1b6b348df435048f32c40daafc7eda54fdb6440ae70de9269e76"
+    },
+    {
+      "path": "lean/BookSRGFermatAndSmallEigenvalue.lean",
+      "role": "part2_book",
+      "bytes": 7190,
+      "sha256": "1e0f651f2e8867ed1c419793baf6387e6befe83c9dfccdaf4d9de805fea98adc"
+    },
+    {
+      "path": "lean/BookSRGUniversalObstructions.lean",
+      "role": "part2_book",
+      "bytes": 10999,
+      "sha256": "d06a63954b31308cab0503c6a4a050788d055d18814a3a6fc155b659e4451c74"
+    },
+    {
+      "path": "lean/BookSRGAndVarianceBounds.lean",
+      "role": "part2_book",
+      "bytes": 26249,
+      "sha256": "3b6d5599d726000b63a623f3c2191a2462eaea1297be0360a323218f923dbcec"
+    },
+    {
+      "path": "lean/BookWitnessChecker.lean",
+      "role": "part2_book",
+      "bytes": 4816,
+      "sha256": "0ee3beec3a586710333c98bb0184098a4040ba414d99223fded9dbf85e5b1c84"
+    },
+    {
+      "path": "lean/C4AllPrimePowerExactFamily.lean",
+      "role": "part1_c4",
+      "bytes": 25319,
+      "sha256": "4cef1437f42d05bb9cf4ef376e4c8ed6408f913a56d640a366373bbfcd6b7f14"
+    },
+    {
+      "path": "lean/C4B21ExactCaseTree.lean",
+      "role": "part1_c4",
+      "bytes": 60154,
+      "sha256": "7e0d5c1ea2933e3d6fb6ca67d4fdc9b6a2efe271347f59885aa28bd0f3f06846"
+    },
+    {
+      "path": "lean/C4EvenT2DensityOne.lean",
+      "role": "part1_c4",
+      "bytes": 32225,
+      "sha256": "a54cdf600111c973aec9e4caf99572b925976abb056508154c8632aafe837507"
+    },
+    {
+      "path": "lean/C4FRS7CompleteResolution.lean",
+      "role": "part1_c4",
+      "bytes": 43570,
+      "sha256": "cb4fcdde8aad3444ccd135a22eb6eeeaaa40371aa0e1b0d7635733059f0b4e62"
+    },
+    {
+      "path": "lean/C4FRS7LowerWindowStructure.lean",
+      "role": "part1_c4",
+      "bytes": 8337,
+      "sha256": "4cd8aef28303cf7ed9cf92c2b6bd40ac765823ab54d1d93bb8ced76028b2a379"
+    },
+    {
+      "path": "lean/C4BookLiLPAndWitnesses.lean",
+      "role": "part1_c4",
+      "bytes": 22120,
+      "sha256": "73fa44835c25dc1d08ae63df67ebcdeb3f8ce80f4b01911ef8c98e5edab8b697"
+    },
+    {
+      "path": "lean/C4MersenneAndExact41.lean",
+      "role": "part1_c4",
+      "bytes": 13460,
+      "sha256": "ad58fe71ff1de078049e238c106368309f4207ab6c05ea5f09b6b22fb5926d60"
+    },
+    {
+      "path": "lean/C4OddFRS7Infinite.lean",
+      "role": "part1_c4",
+      "bytes": 43331,
+      "sha256": "f68b566fee60ed8a176e7d494c29bb020135ae8e863e21817c6a140788209877"
+    },
+    {
+      "path": "lean/C4OddPolarityDeletionsAndExact.lean",
+      "role": "part1_c4",
+      "bytes": 47968,
+      "sha256": "837294c6c257d30168774a07e9651310a343bb348dc535b0f6525ecb5ddd3335"
+    },
+    {
+      "path": "lean/C4BookOffset2And4Infinite.lean",
+      "role": "part1_c4",
+      "bytes": 40899,
+      "sha256": "5c421d15e04b6c1a0feeb422e859e419e4a938b085670ee9c37aede65808f9c9"
+    },
+    {
+      "path": "lean/C4BookOffset3Infinite.lean",
+      "role": "part1_c4",
+      "bytes": 34910,
+      "sha256": "7d120c28af7fa8e7c5052c9e616cb9db36fb491c0ae688426526ec5ad4877722"
+    },
+    {
+      "path": "lean/C4OffsetLowerWindowAllT.lean",
+      "role": "part1_c4",
+      "bytes": 21384,
+      "sha256": "0dcb46e8b0ce69e2514ba02a4c63f88ffcd59be9f0a678bd2709f7bc0356b02c"
+    },
+    {
+      "path": "lean/C4Paper1MasterSynthesis.lean",
+      "role": "part1_c4",
+      "bytes": 15503,
+      "sha256": "5b48348cca14fe9566f107e6e1ea6fa97babfcbdfe8f69d4831244c0d8b9f022"
+    },
+    {
+      "path": "lean/C4Q11DeepObstructions.lean",
+      "role": "part1_c4",
+      "bytes": 96355,
+      "sha256": "4896f8c23f49830d6b98de356078c4e768f6abd02acea3dc285fc06beaae39f0"
+    },
+    {
+      "path": "lean/C4Q11StructuralObstruction.lean",
+      "role": "part1_c4",
+      "bytes": 25078,
+      "sha256": "ddeed1bcf44d96a674f032ad4ff5500874bbe3d486fceb466e43f58976c4b895"
+    },
+    {
+      "path": "lean/C4RegularNearMooreComplete.lean",
+      "role": "part1_c4",
+      "bytes": 19193,
+      "sha256": "3db353f14b2812eb7096f35a836a28892b32f00c851ed75cd23d8b59bbd7a368"
+    },
+    {
+      "path": "lean/C4BookUniversalReimanBounds.lean",
+      "role": "part1_c4",
+      "bytes": 12426,
+      "sha256": "5c8bcaa003eaaf5d184b321e51efa2235e9ead677bb3d5d1459184492b2f6c29"
+    },
+    {
+      "path": "lean/ClassicalAllSObstructionsAndDeletions.lean",
+      "role": "part3_classical",
+      "bytes": 30600,
+      "sha256": "7d8dfeccda4a5bafb4dde9aa186673fdcbd25590586ba02bc59e0fc74b4eceb0"
+    },
+    {
+      "path": "lean/ClassicalPentagonRecordsLean.lean",
+      "role": "part3_classical",
+      "bytes": 401817,
+      "sha256": "a93be3bfaadce0e4c55500d716663a2331faf7170fbf9523d76b14a1aff0888b"
+    },
+    {
+      "path": "lean/ClassicalR5_26AndPaper3Synthesis.lean",
+      "role": "part3_classical",
+      "bytes": 15282,
+      "sha256": "d904b33c7903021ed3a3d3e5ce28d56f830b987e8dede0dd8fc9925c288fdd9f"
+    },
+    {
+      "path": "lean/ClassicalWorldRecordsAndHigherLifts.lean",
+      "role": "part3_classical",
+      "bytes": 156320,
+      "sha256": "2baa151c0f5a83a908d1f76cdd3aaf94a5c0d32bdc0096441d03c107ac0db4c6"
+    },
+    {
+      "path": "lean/ConditionalR7_23_24_Lean.lean",
+      "role": "part3_classical",
+      "bytes": 48413,
+      "sha256": "b2d97a6f728ed9a4e6570bc4ceb973abd0a09fa57f24ff829a69d578cb3e935d"
+    },
+    {
+      "path": "lean/Gap3UnconditionalAndSymplecticExact.lean",
+      "role": "part2_book",
+      "bytes": 17927,
+      "sha256": "a1061bf821615bb2845d3b649a924db4adc4051664e25dcab06782091aa37202"
+    },
+    {
+      "path": "lean/Gap5RegularCompleteMod4.lean",
+      "role": "part2_book",
+      "bytes": 21625,
+      "sha256": "3da32797570c4f5dddea1dfd1c12e621ea1102ac0004ba687a7ea8efa70d298d"
+    },
+    {
+      "path": "lean/Gap5SquaresAndUniform.lean",
+      "role": "part2_book",
+      "bytes": 115029,
+      "sha256": "1ee75c09c88da5317c9790f573bfc6485efc20148a90f71ae662a1c6893213d3"
+    },
+    {
+      "path": "lean/OddGap6Closures.lean",
+      "role": "part2_book",
+      "bytes": 151860,
+      "sha256": "0a39384f420e930b41991fa99889f8b31a7b7055c8bf2f95be75a0e9e8daa1f3"
+    },
+    {
+      "path": "lean/OddGap6Exact41And49.lean",
+      "role": "part2_book",
+      "bytes": 113391,
+      "sha256": "7d2f8d306a951d2d12aade68bd2e9575176808872dc82dac30c04c9ea9a65319"
+    },
+    {
+      "path": "lean/UnconditionalLargeRecordsLean.lean",
+      "role": "part3_classical",
+      "bytes": 526589,
+      "sha256": "6575455c756db83c7b914ecb20c80539538084fa06d2f83628c10cc3ceacfa8c"
+    },
+    {
+      "path": "lean/UnconditionalR5_22_Lean.lean",
+      "role": "part3_classical",
+      "bytes": 1008682,
+      "sha256": "9d0e82f31741c7288326eddf16b5b59586b27860011d34fa71678ea8c2a12cb6"
+    },
+    {
+      "path": "lean/UnconditionalR5_23_Lean.lean",
+      "role": "part3_classical",
+      "bytes": 424419,
+      "sha256": "223e35357705b8747af14f6a085a4ddab4d2f77ee478b39794977c879ab2a26d"
+    },
+    {
+      "path": "lean/G252Gap3A.lean",
+      "role": "part3_classical",
+      "bytes": 665852,
+      "sha256": "4fcf39d27dae20128ca9f5e71ea3b88e34e0483e75eff3ae49ff10b25962a09f"
+    },
+    {
+      "path": "lean/G252Gap3B.lean",
+      "role": "part3_classical",
+      "bytes": 897590,
+      "sha256": "0a7d97dc46b10f55d9014010385389bc40addd43f1bf3d8aadcda2d3395b1269"
+    },
+    {
+      "path": "lean/G252Gap3C.lean",
+      "role": "part3_classical",
+      "bytes": 929334,
+      "sha256": "fe18e1e8b0bcd0f088e1351db2620ee78b0d0661b9e4d09e942d4a697a8e9041"
+    },
+    {
+      "path": "lean/G252Gap3D.lean",
+      "role": "part3_classical",
+      "bytes": 881997,
+      "sha256": "2593b3855f7ee71250dbf94662b0b492f0bd528fcbff5a7c866d6b456ef77a12"
+    },
+    {
+      "path": "lean/G252Gap3E.lean",
+      "role": "part3_classical",
+      "bytes": 839944,
+      "sha256": "112ec99bcde5bfcd8b1955b5a9c8191ee53afd1306a82cfc71de8171ced00207"
+    },
+    {
+      "path": "lean/G252Gap3F.lean",
+      "role": "part3_classical",
+      "bytes": 796244,
+      "sha256": "283c25d6ef436f05ff1f452563a6bd79bd3e9d5d8f5ed1158a0d10045305c9b6"
+    },
+    {
+      "path": "lean/G252Gap3G.lean",
+      "role": "part3_classical",
+      "bytes": 784024,
+      "sha256": "adbcfaa8155ec7d116d91f7e14ce8f31a5e617dfc86197187cd87ff6cac306b4"
+    },
+    {
+      "path": "lean/G252Gap3H.lean",
+      "role": "part3_classical",
+      "bytes": 745323,
+      "sha256": "56f6e54c0a20d9ea24497f2578ea98a9b7e5e51f793e230478ede81e22637c1b"
+    },
+    {
+      "path": "lean/G252Gap5A.lean",
+      "role": "part3_classical",
+      "bytes": 635462,
+      "sha256": "58709a63ab3b5fcb4e1a4ab7320d624d40ef095a95a194b5d9ae852ba8969743"
+    },
+    {
+      "path": "lean/G252Gap5B.lean",
+      "role": "part3_classical",
+      "bytes": 832438,
+      "sha256": "b9b5eb6cc4e06fbbbba37a9eae32ab5d278ba3f74cb452eaaf165ac2746758ce"
+    },
+    {
+      "path": "lean/G252Gap5C.lean",
+      "role": "part3_classical",
+      "bytes": 649645,
+      "sha256": "7c2b3a9fe368e36d7090b5e7a119c67e9fe2983eb0be3d8a5598f05e466dec33"
+    },
+    {
+      "path": "lean/G252Gap5D.lean",
+      "role": "part3_classical",
+      "bytes": 769017,
+      "sha256": "02c4bbd0002e20b1a04b58c284b2817577383180678048372d83626cfde16c70"
+    },
+    {
+      "path": "lean/G252Gap5E.lean",
+      "role": "part3_classical",
+      "bytes": 687901,
+      "sha256": "81a917e794b38478589a0bcd234733cc2c85a8bd234ae6a7339c0386ea8f389c"
+    },
+    {
+      "path": "lean/G252Gap5F.lean",
+      "role": "part3_classical",
+      "bytes": 788005,
+      "sha256": "7135d28cc2779e4eef0e30908b815a0580d539af538b0b8151ca644263ac94e9"
+    },
+    {
+      "path": "lean/G252Gap5G.lean",
+      "role": "part3_classical",
+      "bytes": 705018,
+      "sha256": "1df01487d8373445f849d23be9a4fe25f23d6d85eea17554de4d3737c3c192c5"
+    },
+    {
+      "path": "lean/G252Gap5H.lean",
+      "role": "part3_classical",
+      "bytes": 733761,
+      "sha256": "26561380a847696133647a43ee1f3cc3554f4e6df2243782f3301435c8e8705b"
+    },
+    {
+      "path": "lean/G252Gap6.lean",
+      "role": "part3_classical",
+      "bytes": 1364913,
+      "sha256": "de5ac11813760fdbcaf24a91ca542bfde206ae2e14be74ac1631bc8076b03b06"
+    },
+    {
+      "path": "lean/G252Reflection.lean",
+      "role": "part3_classical",
+      "bytes": 9780,
+      "sha256": "0e2308baaa4e24b878d1cbbb71472b6d8306d5adfeffa3c898856108f782f65b"
+    },
+    {
+      "path": "lean/G252SmallGaps.lean",
+      "role": "part3_classical",
+      "bytes": 1426297,
+      "sha256": "1dbcef067b102efd425731df5a609882b7aeea455d0e042d99471a31107b612c"
+    },
+    {
+      "path": "lean/UnconditionalR7_22_Lean.lean",
+      "role": "part3_classical",
+      "bytes": 6272,
+      "sha256": "27cca92d5de84c7dcff603e95eb0c4939323074ad7f46b244f0fee323e5e7166"
+    },
+    {
+      "path": "lean/G251Gap3.lean",
+      "role": "part3_classical",
+      "bytes": 1489891,
+      "sha256": "5fbd3dc9d4045c5ad16bcabdfe2af7929618aeb884029cd4288a7977472eb943"
+    },
+    {
+      "path": "lean/G251Gap5.lean",
+      "role": "part3_classical",
+      "bytes": 1022817,
+      "sha256": "26459b77ca4043f5b6a67ec64115781778cdc45db2bc671d2dbf9227b3761c27"
+    },
+    {
+      "path": "lean/G251Gap6.lean",
+      "role": "part3_classical",
+      "bytes": 620763,
+      "sha256": "098446f3e4a4df57336570de6728f33b0344c27ca993e076fadee13359c9808a"
+    },
+    {
+      "path": "lean/G251Gap7.lean",
+      "role": "part3_classical",
+      "bytes": 979729,
+      "sha256": "142c6026a6b1b4306c313524ea48481053dd868d149c8ee3aab168729bba47f2"
+    },
+    {
+      "path": "lean/G251Reflection.lean",
+      "role": "part3_classical",
+      "bytes": 3342,
+      "sha256": "c6027efe0863adfd78b4d18367792996be932d8c7c5aa23fa93db8fa4c61d44e"
+    },
+    {
+      "path": "lean/G251SmallGaps.lean",
+      "role": "part3_classical",
+      "bytes": 315389,
+      "sha256": "715f08396082251f444f09f1da2f69609efcd872780f75e6930c6cdc70a0d10a"
+    },
+    {
+      "path": "lean/UnconditionalR7_23_Lean.lean",
+      "role": "part3_classical",
+      "bytes": 4484,
+      "sha256": "52ea9a64dd99225da811c4f3a2fb7ecfa6caf3dea0a541f98b74530eb0c84958"
+    },
+    {
+      "path": "lean/UniversalCopyLiftsAllS.lean",
+      "role": "part3_classical",
+      "bytes": 18937,
+      "sha256": "276efdf10a977924d34cff692d161d7cea42e6a7e8c7d1ea31f1b0cb82790421"
+    }
+  ]
+}

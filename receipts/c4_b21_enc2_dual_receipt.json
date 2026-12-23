@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "encoding_label": "Encoding 2 (direct 4-cycle clauses + reversed unary Totalizer, 14 leaves + 8 L4 cubes, CaDiCaL + cake_lpr)",
+  "cell_id": "C4_B(21)",
+  "theorem": "R(C_4, B_21) = 32",
+  "lean_bridge_theorems": [
+    "r_c4_b21_eq_32_of_15_cases (C4B21ExactCaseTree)",
+    "r_c4_b21_eq_32_of_14_leaves_and_8_l4_cubes (C4Paper1MasterSynthesis)"
+  ],
+  "verified_utc": "2026-12-23T09:40:06.931135+00:00",
+  "total_subcases": 15,
+  "all_unsat_and_cake_lpr_verified": true,
+  "total_solve_s": 1288.223,
+  "total_cake_lpr_s": 304.592,
+  "total_lrat_bytes": 8175448471,
+  "note": "Raw multi-gigabyte CNF/LRAT proof logs and CNF generators are omitted from the lightweight archive; every CNF and LRAT SHA-256 digest, L4Cube Boolean assignment, and independent cake_lpr replay timing is recorded below.",
+  "subcases": [
+    {
+      "name": "P1_K1_m0_A",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 0.099,
+      "cake_lpr_s": 0.231,
+      "lrat_bytes": 2346195,
+      "cnf_sha256": "eebf6a81cd9efea75d4a8605fe7eda464eb663a64b37ea1d07c0d9e35bcf3caf",
+      "lrat_sha256": "88e7e58f08394bf573a3493b8601476df793f4dc7bfb6526166252dcb5d42bd4"
+    },
+    {
+      "name": "P1_K1_m0_B",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 0.095,
+      "cake_lpr_s": 0.234,
+      "lrat_bytes": 2298169,
+      "cnf_sha256": "cd0c7644e637ab4a2c69fd8cdf922223c7885c58b626f727710441abe03b74fc",
+      "lrat_sha256": "28e362d99238dc2919c30ea061c3d1f3084ad4928edae4366a445032ac11063d"
+    },
+    {
+      "name": "P1_K1_m1",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 0.028,
+      "cake_lpr_s": 0.192,
+      "lrat_bytes": 657467,
+      "cnf_sha256": "9d16aadd54db4e3233ab6c4a947900a24d7935ef2f17d832021245aa6517dba2",
+      "lrat_sha256": "b93f61931a231df60b139321f97a302c4b0a05bee756533fab9dc22231718555"
+    },
+    {
+      "name": "P1_K1_m2",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 23.879,
+      "cake_lpr_s": 7.44,
+      "lrat_bytes": 243929306,
+      "cnf_sha256": "6c1c8ac0f5e27d65a414f175e1fba9c7150a2f99d5ce3d291dee47117508115b",
+      "lrat_sha256": "7b7f2c38be2680e5dae08f8fc67e89a2a6b1911e2334184757e57c29f3e11690"
+    },
+    {
+      "name": "P2_K2_iso_m0",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 6.12,
+      "cake_lpr_s": 2.758,
+      "lrat_bytes": 90232366,
+      "cnf_sha256": "7e87dc81d144e851eb158bf52d42f7811ab8d3d01435cbb5268cb6806aad7b98",
+      "lrat_sha256": "b1615392647b0882975e9179fa7142f435377b5c489903c17b82ce195a14b1a5"
+    },
+    {
+      "name": "P2_K2_iso_m1",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 2.559,
+      "cake_lpr_s": 1.139,
+      "lrat_bytes": 38022449,
+      "cnf_sha256": "57e3af0937d1ea63c105211e71494c0a07e97ba04878ebbbf82b5b587be58b3a",
+      "lrat_sha256": "9dae96cd6714a51932118b52c7339597e8acc4e928ba8aa9fce335d3fb9ea8db"
+    },
+    {
+      "name": "P2_K2_e12_m0",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 1.536,
+      "cake_lpr_s": 0.817,
+      "lrat_bytes": 25603306,
+      "cnf_sha256": "e1c4676ca165e8bad74c28f5833889fab02a3226f5fd7cefbb07225f1f17adb6",
+      "lrat_sha256": "cccf342d046599b72860e41f4b696f8bee0600410add3fa9931225cf541bec43"
+    },
+    {
+      "name": "P3_K2_iso_m2_L2",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 236.178,
+      "cake_lpr_s": 69.241,
+      "lrat_bytes": 1894223550,
+      "cnf_sha256": "1433f67eb90043241340da653a44c36532e169300b2c2db86b0850b2f2e87aeb",
+      "lrat_sha256": "ad54504013041f8c9c790dc976af0ef0696b592ef7397dec73211a18f831bd83"
+    },
+    {
+      "name": "P3_K2_iso_m2_L4",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 512.32,
+      "cake_lpr_s": 98.57,
+      "lrat_bytes": 2167785275,
+      "cnf_sha256": "b6336b0787fc02b8752344632ab2466edc00560732906045ae307fac62363360",
+      "lrat_sha256": "split_into_8_cubes_see_cube_details",
+      "cube_split_method": "exhaustive_8way_truth_table_on_3_edge_vars",
+      "split_edges": [
+        [
+          10,
+          26
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          18,
+          26
+        ]
+      ],
+      "split_vars": [
+        216,
+        142,
+        84
+      ],
+      "cubes_verified": 8,
+      "cube_details": [
+        {
+          "cube_tag": "000",
+          "unit_clauses": [
+            -216,
+            -142,
+            -84
+          ],
+          "lean_cube_assignment": "L4Cube false false false [adj(10,26)=false, adj(14,26)=false, adj(18,26)=false]",
+          "solve_s": 11.36,
+          "cake_lpr_s": 3.04,
+          "lrat_bytes": 63539251,
+          "cnf_sha256": "b1c1a306654a0253800d93ab6d058679deba958d742ce35870b764a6c028f49d",
+          "lrat_sha256": "aefea6ac483a5f14346112bc026938c52d24025dc67aba7bde7d2373917cf888",
+          "cake_lpr_ok": true,
+          "cake_lpr_line": "s VERIFIED UNSAT"
+        },
+        {
+          "cube_tag": "001",
+          "unit_clauses": [
+            -216,
+            -142,
+            84
+          ],
+          "lean_cube_assignment": "L4Cube false false true [adj(10,26)=false, adj(14,26)=false, adj(18,26)=true]",
+          "solve_s": 10.67,
+          "cake_lpr_s": 2.79,
+          "lrat_bytes": 59345771,
+          "cnf_sha256": "48a9118a35c7e81e9d346072894061abb1ee8c65a58bf6a3ecc69198387ac17d",
+          "lrat_sha256": "f24cd26e734e4754adabda363951413dbc0e51c59c467596f02948db89601895",
+          "cake_lpr_ok": true,
+          "cake_lpr_line": "s VERIFIED UNSAT"
+        },
+        {
+          "cube_tag": "010",
+          "unit_clauses": [
+            -216,
+            142,
+            -84
+          ],
+          "lean_cube_assignment": "L4Cube false true false [adj(10,26)=false, adj(14,26)=true, adj(18,26)=false]",
+          "solve_s": 6.91,
+          "cake_lpr_s": 2.09,
+          "lrat_bytes": 43281699,
+          "cnf_sha256": "62fc4f621e2b3a9a02ed7ec75a974417e100bef117563d37b468e541e09cf37a",
+          "lrat_sha256": "2dee12e93dc2a5a3a0b8b0c0099e8fa279d8b8e98d94b936b5f4a88c2230069b",
+          "cake_lpr_ok": true,
+          "cake_lpr_line": "s VERIFIED UNSAT"
+        },
+        {
+          "cube_tag": "011",
+          "unit_clauses": [
+            -216,
+            142,
+            84
+          ],
+          "lean_cube_assignment": "L4Cube false true true [adj(10,26)=false, adj(14,26)=true, adj(18,26)=true]",
+          "solve_s": 91.13,
+          "cake_lpr_s": 19.48,
+          "lrat_bytes": 429359777,
+          "cnf_sha256": "8c0f13abc8957927b17410f4060d2ef8d559bdff4a3afbfa5e7d509a13d96181",
+          "lrat_sha256": "478390644b60afe6a9f8c0e24b010313854f6adb207065e3ad88882cc7964fb3",
+          "cake_lpr_ok": true,
+          "cake_lpr_line": "s VERIFIED UNSAT"
+        },
+        {
+          "cube_tag": "100",
+          "unit_clauses": [
+            216,
+            -142,
+            -84
+          ],
+          "lean_cube_assignment": "L4Cube true false false [adj(10,26)=true, adj(14,26)=false, adj(18,26)=false]",
+          "solve_s": 8.26,
+          "cake_lpr_s": 2.2,
+          "lrat_bytes": 45923930,
+          "cnf_sha256": "408d2c39b42770fbef1327824e98b62b598885faee5619cd73c0de8927b5fbe6",
+          "lrat_sha256": "98ae7f876891f9e48982a75779a50d880e5b11c93c86485e928d0f218b6a8e7a",
+          "cake_lpr_ok": true,
+          "cake_lpr_line": "s VERIFIED UNSAT"
+        },
+        {
+          "cube_tag": "101",
+          "unit_clauses": [
+            216,
+            -142,
+            84
+          ],
+          "lean_cube_assignment": "L4Cube true false true [adj(10,26)=true, adj(14,26)=false, adj(18,26)=true]",
+          "solve_s": 89.23,
+          "cake_lpr_s": 16.54,
+          "lrat_bytes": 387818806,
+          "cnf_sha256": "951da09f9bc5b5fd946766abbc2f65f69eb9bb1589dfa552931a03d0c0d2cd55",
+          "lrat_sha256": "afdd456d4ba244151efb99b61b46466f2ef75f4b0e723f2dace2bf5246df37f0",
+          "cake_lpr_ok": true,
+          "cake_lpr_line": "s VERIFIED UNSAT"
+        },
+        {
+          "cube_tag": "110",
+          "unit_clauses": [
+            216,
+            142,
+            -84
+          ],
+          "lean_cube_assignment": "L4Cube true true false [adj(10,26)=true, adj(14,26)=true, adj(18,26)=false]",
+          "solve_s": 76.76,
+          "cake_lpr_s": 14.88,
+          "lrat_bytes": 338668538,
+          "cnf_sha256": "5e10f2c5f04952ca8b046666c37f729681dd1e3cf41ae3759c4f94efea93eef4",
+          "lrat_sha256": "0355f6e24c707f1167c10e6e235bdef9eea6f7744d28defda64d19c35114b786",
+          "cake_lpr_ok": true,
+          "cake_lpr_line": "s VERIFIED UNSAT"
+        },
+        {
+          "cube_tag": "111",
+          "unit_clauses": [
+            216,
+            142,
+            84
+          ],
+          "lean_cube_assignment": "L4Cube true true true [adj(10,26)=true, adj(14,26)=true, adj(18,26)=true]",
+          "solve_s": 218.0,
+          "cake_lpr_s": 37.55,
+          "lrat_bytes": 799847503,
+          "cnf_sha256": "88babdfc16cf767c03358dbfea41c9d4fdff2be0ef9d187f38e64e02f0f83e26",
+          "lrat_sha256": "5273e114abe16603453d2eb7156c07f9aa6baa619cd19747f053197a46ed1023",
+          "cake_lpr_ok": true,
+          "cake_lpr_line": "s VERIFIED UNSAT"
+        }
+      ]
+    },
+    {
+      "name": "P3_K2_iso_m2_L6",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 12.985,
+      "cake_lpr_s": 5.661,
+      "lrat_bytes": 175810451,
+      "cnf_sha256": "06b8eb1672b13263be795e21680a3d42c69488463f26e447da6b315f88c2c92f",
+      "lrat_sha256": "51a8c50007d44eec1bcd74a7864641bb6f46836dde053b359263a86dd157c4ed"
+    },
+    {
+      "name": "P3_K2_e12_m1_L2",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 332.101,
+      "cake_lpr_s": 76.371,
+      "lrat_bytes": 2218244799,
+      "cnf_sha256": "6dbd81e220b7b72043aef8861661bb2afaaba72a5b0e04387c69bc36924b6896",
+      "lrat_sha256": "616ac849778bc78a1aa170fbc27231d8ca4e57395bf5b98faa8af4a1de29b782"
+    },
+    {
+      "name": "P3_K2_e12_m1_L4",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 82.472,
+      "cake_lpr_s": 22.714,
+      "lrat_bytes": 713725365,
+      "cnf_sha256": "bc31b4adc1cb702e1a0d6f20d34386b5ad2178ffe0458fd03850799400457710",
+      "lrat_sha256": "57dc6766070336bd7920f1cfea4f8159fa3429d92fdb872d94eae19c8d291ba1"
+    },
+    {
+      "name": "P3_K2_e12_m1_L6",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 0.027,
+      "cake_lpr_s": 0.188,
+      "lrat_bytes": 757082,
+      "cnf_sha256": "cedb7253ee91e5cbcd96c8d5aff1e8cb4763e026947ff37bad0c7d8c37c8ac14",
+      "lrat_sha256": "71b59a1222ba7b764bfb1e928d5f18a2cc2d69db7e5b2d1ce9f69efd3580990e"
+    },
+    {
+      "name": "P4_K3_e12_m0_L6",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 0.047,
+      "cake_lpr_s": 0.198,
+      "lrat_bytes": 1091472,
+      "cnf_sha256": "b19b0ffba5138a4145952c8a80d341425af765358276692c57fd3a32f3fe7c19",
+      "lrat_sha256": "07e454f442522d4aefbbdd47d1ffce3e48a252ef9f62672e43f21dcfe5a46d2a"
+    },
+    {
+      "name": "P4_K3_e12_m1_L6",
+      "status": "UNSAT",
+      "cake_lpr_ok": true,
+      "cake_lpr_line": "s VERIFIED UNSAT",
+      "solve_s": 77.777,
+      "cake_lpr_s": 18.838,
+      "lrat_bytes": 600721219,
+      "cnf_sha256": "d1f884719d17ccd867b0a3eb1b1765de6d84e01701363c4da78eadf8f8476cfc",
+      "lrat_sha256": "177c6ed17af7e523d2bb04b8cdd2f7b658dac3fa7874c7d7ed84a84ef2c4c9b7"
+    }
+  ]
+}

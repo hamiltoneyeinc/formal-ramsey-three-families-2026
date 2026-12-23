@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\emergencystretch=2.5em
+
+\definecolor{linkblue}{HTML}{0071BC}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+  pdftitle={Paper II: Off-Diagonal Book Ramsey Theory: All-Gap Density-One Regular Exclusions, SRG Global Uniqueness, and Odd Gap-Six Spectral Obstructions},
+  pdfauthor={Christopher Hamilton}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Paper II: Off-Diagonal Book Ramsey Theory:\\All-Gap Density-One Regular Exclusions, SRG Global Uniqueness,\\and Odd Gap-Six Spectral Obstructions}
+\author{Christopher Hamilton\thanks{ORCID: 0009-0007-5367-8615. Independent researcher, Plant City, Florida, USA.}}
+\date{December 23, 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Part~II of our three-paper formal Ramsey series establishes general regularity rigidity, strongly regular graph (SRG) uniqueness, and odd gap-six spectral obstructions for off-diagonal book Ramsey numbers $R(B_m, B_{m+d})$, verified across sixteen zero-\texttt{sorry} Lean~4.33.1 modules (\texttt{leanchecker} exit~$0$, standard axioms only). We prove that for every fixed gap $d \ge 1$, regular $(B_m, B_{m+d})$-free graphs on $4m+2d+1$ vertices are unconditionally excluded on a set of orders~$m$ of natural density~$1$; establish unconditional gap-$3$ upper bounds whenever $m+2$ is non-square (forcing $(2m+2)$-regularity and square $m+2$), unique gap-$4$ regularity ($m = 66$), complete gap-$5$ mod-$4$ exclusions, and tight gap-$5$ square degree-loss windows ($m \in \{20, 31, 44\}$); prove Fermat-prime and prime-pair SRG global uniqueness; establish degree bounds for $B(3, 14)@32$ ($R(B_3, B_{14}) \le 32$ remains open) and degree bounds for $B(2, n)$ (sharp for odd $n \ge 3$); and prove thirteen new odd gap-$6$ theorems in \texttt{OddGap6Exact41And49.lean} unconditionally eliminating the entire $h = 3$ case at $N = 41$ ($B(7, 13)$) via a bordered-matrix spectral signature envelope and forcing directed red deficit $76 \le D_R \le 136$, $D_R \equiv 4 \pmod 6$ at $N = 49, h = 3$ ($B(9, 15)$; both full upper bounds remain open). Complementing the Lean corpus, an archived C99 enumerator rules out $2$-block cyclic, dihedral, and $1+2$-block circulant witnesses across $13$ symmetry classes spanning $6$ open book targets; we explicitly credit \texttt{tre1d} (December~3, 2026) for $R(B_4, B_9) = 27$, which is excluded from novelty claims.
+\end{abstract}
+
+\section{Main Theorems}
+
+Classical book Ramsey bounds of Rousseau and Sheehan \cite{RoS1}, Nikiforov and Rousseau \cite{NiRo3}, Lidick\'y et al.\ \cite{LidMPV}, Wesley \cite{We2}, and \texttt{leaps-in-bounds} contributors (\texttt{laserbear}, \texttt{iFrav}, \texttt{himin397}, \texttt{akfldk1028}, Royle and Holt \cite{RoyleHolt2020}, and \texttt{tre1d}) motivate systematic formalization of regularity and degree-loss obstructions.
+
+\begin{theorem}[All-Gap Density-One Regularity and Gap-3/4/5 Rigidity]
+The Lean modules \texttt{AllGapBookRegular}, \texttt{Gap3UnconditionalAndSymplecticExact}, \texttt{Gap5RegularCompleteMod4}, and \texttt{Gap5SquaresAndUniform} prove:
+\begin{enumerate}
+\item For every fixed gap $d \ge 1$, the set of orders $m$ for which regular $(B_m, B_{m+d})$-free graphs on $4m+2d+1$ vertices do not exist has natural density~$1$.
+\item For every $m \ge 1$, if $m + 2$ is not a square then $R(B_m, B_{m+3}) \le 4m + 7$; any counterexample on $4m+7$ vertices is $(2m+2)$-regular with $m+2$ a square. For every $a \ge 2$, $R(B_{4^{a-1}-2}, B_{4^{a-1}+1}) = 4^a$ (formalizing the symplectic $k = 2^{a-1}$ case of \cite{RoS1}; Paley diagonal, gap-$1$ \cite{RoS1,We2}, and $R(B_1, B_n) = 2n+3$ for all $n \ge 2$ with $R(B_1, B_1) = 6$ \cite{RoS1} exact families are likewise formalized).
+\item Any regular $(B_m, B_{m+4})$-free graph on $4m+9$ vertices forces $m = 66$. Any regular $(B_m, B_{m+5})$-free graph on $4m+11$ vertices is excluded whenever $m \not\equiv 1 \pmod 4$ or $m + 5$ is a square. At the three square orders $m \in \{20, 31, 44\}$, the total degree loss $T(2m+4) = -2k$ satisfies $k \in \{3,4,5,7,8,9\}$ ($m=20$), $\{5,6,7,10,11,12\}$ ($m=31$), and $\{1,7,8,9,13,14\}$ ($m=44$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[SRG Global Uniqueness]
+In \texttt{BookSRGFermatAndSmallEigenvalue} and \texttt{BookSRGUniversalObstructions}, for any $(2m+d)$-regular $(B_m, B_{m+d})$-free graph on $4m+2d+1$ vertices:
+\begin{enumerate}
+\item If $d = 2^k$ ($k \ge 1$) and $p = d^2 + 1$ is a Fermat prime, then $4m = p^2 - (d+1)^2$ uniquely.
+\item If $d \ge 2$ is even, $r \ge 1$, both $2r+1$ and $2r^2+2r+1$ are prime, and $m = r(d+r+1)$, then $(d, m) = (2r^2, r(2r^2+r+1))$ uniquely. Complete explicit classifications hold for $r \in \{1, 2, 3, 4\}$ and bottom-branch $m \le 12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Odd Gap-6 Spectral Signature Obstructions]
+In \texttt{OddGap6Closures} and \texttt{OddGap6Exact41And49}, every putative $(B_m, B_{m+6})$-free graph on $4m+13$ vertices for $m \in \{7, 9\}$ ($N \in \{41, 49\}$) possesses a zero-slack clean vertex ($x_c = 0, w_c = 0$). Furthermore:
+\begin{enumerate}
+\item At $N = 41$ ($B(7, 13)$), the entire $h = -T(19) = 3$ case is unconditionally excluded (\texttt{forty\_one\_three\_exclusion}), because the bordered adjacency signature would lie strictly between consecutive even integers $20$ and $22$. Consequently $h \in \{5, 7, 9, 11\}$, and $h = 5$ forces all offsets into $\{-1, 0\}$.
+\item At $N = 49$ ($B(9, 15)$), $h = -T(23) \in \{3, 5, 7, 9, 11, 13\}$, $h = 5$ forces offsets into $\{-1, 0\}$, and $h = 3$ excludes isolated low vertices while forcing the directed red deficit $D_R = \sum_{i,j} A_{ij} E_{ij}$ (denoted $R$ in \texttt{forty\_nine\_three\_red}) to satisfy $76 \le D_R \le 136$, $D_R \equiv 4 \pmod 6$, and $1{,}194{,}000 \le 8{,}000 D_R + 1{,}982 \operatorname{tr}(K^2)$.
+\end{enumerate}
+Both unconditional bounds $R(B_7, B_{13}) \le 41$ and $R(B_9, B_{15}) \le 49$ remain open.
+\end{theorem}
+
+\begin{theorem}[Local Structure for $B(3, 14)$ and $B(2, n)$, and Pure-Kernel Checker]
+In \texttt{BookB314NeighborhoodStructure}, \texttt{BookPaper2MasterSynthesis}, and \texttt{BookWitnessChecker}: any $(B_3, B_{14})$-free graph on $32$ vertices satisfies $11 \le \Delta \le 18$, and $\Delta \le 11$ implies $\delta \ge 9$; the full upper bound $R(B_3, B_{14}) \le 32$ remains open. Any $(B_2, B_n)$-free graph satisfies $\Delta \le n+3$ (sharp for odd $n \ge 3$ via \texttt{MatchingJoin.graph}; ruled out for even $n$ by \texttt{book2\_deg\_eq\_add\_three\_forces\_matching}) and $\Delta \le n+2$ for $N \ge n+5$. Module \texttt{BookWitnessChecker} provides a reusable pure-kernel bitmask verifier.
+\end{theorem}
+
+\begin{proposition}[Auxiliary Computational $2$-Block Nonexistence]
+Outside the Lean~4 corpus, the archived C99 enumerator \texttt{scripts/exact\_2block\_enum.c} (with multiplier-symmetry canonicalization, positive self-test verified on $B(4,6)@20$, receipt \texttt{receipts/exact\_2block\_nonexistence\_receipt.json}, sequential runtime under $0.5$\,s) rules out $2$-block cyclic, dihedral, and $1+2$-block circulant witnesses across $13$ tested symmetry configurations spanning $6$ open book targets: $B(7,12)@38$ ($2\times\mathbb{Z}_{19}$), $B(8,11)@38$ ($2\times\mathbb{Z}_{19}$), $B(6,12)@36$ ($2\times\mathbb{Z}_{18}$), $B(9,14)@46$ ($2\times\mathbb{Z}_{23}$ and its nested $D_{23}$ subclass), $B(4,12)@31$ ($4$ apex modes on $1+2\times\mathbb{Z}_{15}$), and $B(4,13)@33$ ($4$ apex modes on $1+2\times\mathbb{Z}_{16}$).
+\end{proposition}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_book_srg_oddgap6.pdf}
+\caption{Odd gap-$6$ loss elimination at $N \in \{41, 49\}$ ($D_R = \sum_{i,j} A_{ij} E_{ij}$ is the directed red deficit; both full upper bounds $R(B_7, B_{13}) \le 41$ and $R(B_9, B_{15}) \le 49$ remain open) and exact gap-$5$ square degree-loss windows at $m \in \{20, 31, 44\}$.}
+\end{figure}
+
+\begin{remark}[Prior-art attribution for $B(4, 9)$]
+The exact closure $R(B_4, B_9) = 27$ was proved and merged on \texttt{leaps-in-bounds} by \texttt{tre1d} on December~3, 2026 (\texttt{LeapsInBounds.Proofs.BookRamsey49.book\_ramsey\_4\_9\_upper}); it is strictly excluded from our novelty claims and archive.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{LidMPV} B.~Lidick\'y, G.~McKinley, F.~Pfender, and S.~Van~Overberghe, \emph{Small Ramsey numbers for books, wheels, and generalizations}, Electron.\ J.\ Combin.\ \textbf{32}(4) (2025), \#P4.64.
+\bibitem{NiRo3} V.~Nikiforov and C.~C.~Rousseau, \emph{Book Ramsey numbers I}, Random Structures \& Algorithms \textbf{27} (2005), 379--400.
+\bibitem{RoS1} C.~C.~Rousseau and J.~Sheehan, \emph{On Ramsey numbers for books}, J.\ Graph Theory \textbf{2} (1978), 77--87.
+\bibitem{RoyleHolt2020} G.~Royle and D.~Holt, \emph{Vertex-transitive graphs on fewer than 48 vertices}, Zenodo dataset, DOI: \texttt{10.5281/zenodo.4010122} (2020).
+\bibitem{We2} W.~J.~Wesley, \emph{Lower bounds for book Ramsey numbers}, Discrete Mathematics \textbf{349} (2026), 114913.
+\end{thebibliography}
+
+\end{document}
