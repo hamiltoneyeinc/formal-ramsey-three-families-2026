@@ -13,7 +13,7 @@
   "total_solve_s": 1612.92,
   "total_cake_lpr_s": 318.627,
   "total_lrat_bytes": 10445584912,
-  "note": "Raw multi-gigabyte CNF/LRAT proof logs and CNF generators are omitted from the lightweight archive; every CNF and LRAT SHA-256 digest and independent cake_lpr replay timing is recorded below.",
+  "note": "Deterministic CNF generators are archived in scripts/c4_b21_cnf_generators.py and verified byte-identical (37/37 CNFs) by scripts/verify_all.py; raw multi-gigabyte LRAT proof logs are omitted and summarized by SHA-256 digests and cake_lpr replay timings below.",
   "subcases": [
     {
       "name": "P1_K1_m0_A",

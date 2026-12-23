@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Standalone zero-external-dependency verifier for the unified 3-part Ramsey archive.
+"""Standalone zero-external-dependency verifier for the unified 3-part Ramsey archive (v1.1.0).
 
 Runs cleanly inside a scrubbed environment (env -i PATH=/usr/bin:/bin python3 -B [-OO] scripts/verify_all.py)
 with zero Python `assert` statements (all checks fail closed via RuntimeError even under -OO):
   1. Verifies EVERY entry in SHA256SUMS against all non-SHA256SUMS files in the archive,
-     plus every receipt SHA-256 digest pinned in receipts/verification_receipt.json.
+     plus every receipt and generator SHA-256 digest pinned in receipts/verification_receipt.json.
   2. Decodes all 9 C4-Book graph6 witnesses and confirms strict raw ASCII (63..126 + single LF) and canonical round-trip.
   3. Verifies every witness via TWO independent implementations (bitwise mask intersection
      and explicit triple-loop counting).
   4. Confirms 1-page-stronger negative controls fail on every witness where max blue pages = s - 1.
   5. Confirms targeted single-edge mutant rejection on every witness.
-  6. Validates both independent cake_lpr UNSAT receipts (Encoding 1 & Encoding 2, including all
-     8 exhaustive L4Cube tags and non-null unit clauses / digests) for R(C_4, B_21)=32, plus
-     receipts/exact_2block_nonexistence_receipt.json (1 self-test HIT + 13 UNSAT symmetry classes).
-  7. Audits all 79 Lean 4 source files for zero sorry/admit/native_decide/custom axioms.
+  6. Validates both distinct-encoding cake_lpr UNSAT receipts (Encoding 1 & Encoding 2, including all
+     8 exhaustive L4Cube tags and non-null unit clauses / digests) for R(C_4, B_21)=32, AND regenerates
+     all 37 DIMACS CNF files in memory via scripts/c4_b21_cnf_generators.py to confirm 37/37 exact
+     byte-for-byte cnf_sha256 parity with both receipts!
+  7. Validates receipts/exact_2block_nonexistence_receipt.json (1 self-test HIT + 13 UNSAT configurations).
+  8. Audits all 79 Lean 4 source files for zero sorry/admit/native_decide/custom axioms.
 """
 from __future__ import annotations
 
@@ -22,6 +24,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import c4_b21_cnf_generators as cnfgen  # noqa: E402
 
 
 def _require(cond: bool, msg: str) -> None:
@@ -213,7 +218,7 @@ def main() -> int:
     actual_rels = sorted(
         p.relative_to(root).as_posix()
         for p in root.rglob("*")
-        if p.is_file() and p.name != "SHA256SUMS"
+        if p.is_file() and p.name != "SHA256SUMS" and "__pycache__" not in p.parts
     )
     _require(
         sorted(sha_entries.keys()) == actual_rels,
@@ -227,7 +232,15 @@ def main() -> int:
     w_man = json.loads((root / "receipts/witness_manifest.json").read_text(encoding="utf-8"))
     v_rec = json.loads((root / "receipts/verification_receipt.json").read_text(encoding="utf-8"))
 
-    # 0b. Verify pinned receipt and enumerator SHA-256 digests recorded in verification_receipt.json
+    # 0b. Verify pinned lakefile, receipt, enumerator, and CNF generator SHA-256 digests
+    _require(
+        sha256_file(root / "lakefile.lean") == v_rec.get("lakefile_sha256"),
+        "Pinned lakefile_sha256 mismatch in verification_receipt.json",
+    )
+    _require(
+        v_rec.get("counts", {}).get("part3_new_numerical_world_records") == 0,
+        "Expected part3_new_numerical_world_records == 0 in verification_receipt.json",
+    )
     pinned_receipts = v_rec.get("receipt_sha256s", {})
     req_receipt_keys = (
         "receipts/witness_manifest.json",
@@ -235,6 +248,7 @@ def main() -> int:
         "receipts/c4_b21_enc2_dual_receipt.json",
         "receipts/exact_2block_nonexistence_receipt.json",
         "scripts/exact_2block_enum.c",
+        "scripts/c4_b21_cnf_generators.py",
     )
     for rk in req_receipt_keys:
         _require(rk in pinned_receipts, f"Missing pinned digest in verification_receipt.json: {rk}")
@@ -269,7 +283,7 @@ def main() -> int:
         _require(verify_single_edge_mutant(n, masks, s), f"Single-edge mutant not rejected on {w['id']}")
     _require(tuple(seen_tuples) == PINNED_WITNESS_IDS, f"Pinned witness tuple mismatch: {seen_tuples}")
 
-    # 2. Verify both independent dual-encoding cake_lpr UNSAT receipts for R(C_4, B_21) = 32
+    # 2. Verify both distinct-encoding cake_lpr UNSAT receipts AND regenerate all 37 CNFs from source
     expected_tags = {"000", "001", "010", "011", "100", "101", "110", "111"}
     for rname in ("receipts/c4_b21_enc1_unsat_receipt.json", "receipts/c4_b21_enc2_dual_receipt.json"):
         rp = root / rname
@@ -295,11 +309,14 @@ def main() -> int:
                 seen_tags.add(tag)
             _require(seen_tags == expected_tags, f"Incomplete L4 cube tag set: {seen_tags}")
 
+    c1, c2, c2_cubes = cnfgen.verify_all_cnf_digests(root)
+    _require((c1, c2, c2_cubes) == (15, 14, 8), f"Unexpected regenerated CNF counts: {(c1, c2, c2_cubes)}")
+
     # 2b. Verify auxiliary C99 exact 2-block nonexistence receipt and source SHA-256
     c99_rec = json.loads((root / "receipts/exact_2block_nonexistence_receipt.json").read_text(encoding="utf-8"))
     _require(c99_rec.get("source_sha256") == sha256_file(root / "scripts/exact_2block_enum.c"), "C99 source SHA mismatch")
     _require(c99_rec.get("self_test_hit_ok") is True, "C99 self-test HIT missing")
-    _require(c99_rec.get("unsat_symmetry_classes") == 13, f"Expected 13 C99 UNSAT classes, got {c99_rec.get('unsat_symmetry_classes')}")
+    _require(c99_rec.get("unsat_symmetry_classes") == 13, f"Expected 13 C99 UNSAT configs, got {c99_rec.get('unsat_symmetry_classes')}")
     _require(c99_rec.get("open_book_targets_covered") == 6, "Expected 6 open Book targets in C99 receipt")
 
     # 3. Verify SHA-256 and pure-kernel hygiene of all 79 Lean source files
@@ -313,12 +330,13 @@ def main() -> int:
         _require(not re.search(r"\bsorry\b", code), f"sorry found in {lf['path']}")
         _require(not re.search(r"\badmit\b", code), f"admit found in {lf['path']}")
         _require(not re.search(r"\bnative_decide\b", code), f"native_decide found in {lf['path']}")
-        _require(not re.search(r"^\s*axiom\b", code, re.M), f"custom axiom found in {lf['path']}")
+        _require(not re.search(r"^\s*(?:private\s+|protected\s+)?axiom\b", code, re.M), f"custom axiom found in {lf['path']}")
 
     print(
         f"VERIFY_ALL_PASS: sha256sums={len(sha_entries)}/{len(sha_entries)}_ok "
         f"witnesses=9/9_dual_roundtrip_negctrl_mutant_ok "
-        f"c4_b21_dual_cake_lpr=2x15_leaves_8_l4cubes_ok c99_2block=13_unsat_classes_ok "
+        f"c4_b21_dual_cake_lpr=2x15_leaves_8_l4cubes_37_cnfs_regenerated_ok "
+        f"c99_2block=13_unsat_configs_ok "
         f"lean_files={len(lean_files)}/79_zero_sorry_zero_native_decide"
     )
     return 0

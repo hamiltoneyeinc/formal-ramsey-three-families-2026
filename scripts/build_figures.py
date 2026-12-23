@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate publication-grade vector PDF figures and metadata-stripped PNG proof card."""
+"""Generate publication-grade vector PDF figures and metadata-stripped PNG proof card (v1.1.0)."""
 from __future__ import annotations
 
 import io
@@ -42,27 +42,23 @@ def build_fig1_c4_book(out_pdf: Path) -> None:
         1, 2, figsize=(7.0, 3.1), gridspec_kw={"width_ratios": [1.22, 1.0]}
     )
 
-    # Panel (a): C4 vs Book excess R(C_4, B_n) - n vs universal sqrt upper curve
     n_grid = np.linspace(18, 220, 400)
     univ_ub = [4 + math.isqrt(4 * int(v) + 5) for v in n_grid]
     ax1.plot(n_grid, univ_ub, color="#7a7a7a", linestyle="--", linewidth=1.0,
              label="Universal bound: n + 4 + floor(sqrt(4n+5))", zorder=2)
 
-    # Exact values proved in this series
     ex_n = [21, 41, 66, 68, 104, 106, 148, 150, 152, 210]
     ex_r = [32, 56, 85, 87, 127, 129, 175, 177, 179, 241]
     ex_exc = [r - n for n, r in zip(ex_n, ex_r)]
     ax1.scatter(ex_n, ex_exc, s=36, marker="o", facecolors="#1b76d2", edgecolors="#000000",
-                linewidths=0.65, zorder=5, label="Exact values formalized / proved (Lean / dual LRAT)")
+                linewidths=0.65, zorder=5, label="Exact values formalized / proved (Lean / LRAT)")
 
-    # New kernel-verified lower bounds
     lb_n = [35, 36, 37, 44, 45, 46]
     lb_r = [48, 49, 51, 59, 60, 61]
     lb_exc = [r - n for n, r in zip(lb_n, lb_r)]
     ax1.scatter(lb_n, lb_exc, s=32, marker="^", facecolors="#0d6e5b", edgecolors="#000000",
                 linewidths=0.6, zorder=4, label="New lower bounds (Lean + dual Python)")
 
-    # Key annotations with careful spacing
     annots = [
         (21, 11, "B21=32", (7, -2)),
         (41, 15, "B41=56", (6, -9)),
@@ -84,7 +80,6 @@ def build_fig1_c4_book(out_pdf: Path) -> None:
     ax1.spines["right"].set_visible(False)
     ax1.legend(loc="upper left", frameon=True, facecolor="#ffffff", edgecolor="#000000", framealpha=0.95, fontsize=6.3)
 
-    # Panel (b): R(C_4, B_21) = 32 dual-encoding cake_lpr replay (top 6 heaviest leaves)
     leaves = [
         "P3_iso_m2_L4*", "P3_e12_m1_L2", "P3_iso_m2_L2",
         "P3_e12_m1_L4", "P4_e12_m1_L6", "Other 10 leaves",
@@ -105,7 +100,7 @@ def build_fig1_c4_book(out_pdf: Path) -> None:
     ax2.invert_yaxis()
     ax2.set_xlim(0, 235)
     ax2.set_xlabel("cake_lpr verification time (s)")
-    ax2.set_title("(b) Dual LRAT Check for R(C4, B21) = 32 (Digests Archived)")
+    ax2.set_title("(b) Two CNF Encodings for R(C4, B21) = 32")
     ax2.grid(axis="x", linestyle="--", linewidth=0.45, color="#cccccc")
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
@@ -122,15 +117,13 @@ def build_fig2_book_oddgap6(out_pdf: Path) -> None:
         1, 2, figsize=(7.0, 3.05), gridspec_kw={"width_ratios": [1.08, 1.12]}
     )
 
-    # Panel (a): Odd Gap-6 degree-loss elimination profile at N=41 (m=7) and N=49 (m=9)
     hs = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
-    # Status codes: 0=excluded by parity/prior (h=1), 1=excluded by clean_loss/odd_loss_bound, 2=excluded by spectral signature (41,h=3), 3=remaining restricted
     st41 = [0, 2, 3, 3, 3, 3, 1, 1, 1, 1]
     st49 = [0, 3, 3, 3, 3, 3, 3, 1, 1, 1]
     cmap = {0: "#cccccc", 1: "#dc8969", 2: "#1b76d2", 3: "#edf2f8"}
     edge = {0: "#666666", 1: "#000000", 2: "#000000", 3: "#102542"}
 
-    for row_idx, (lbl, sts) in enumerate([("N=49\nB(9,15)", st49), ("N=41\nB(7,13)", st41)]):
+    for row_idx, (_, sts) in enumerate([("N=49\nB(9,15)", st49), ("N=41\nB(7,13)", st41)]):
         for j, st in enumerate(sts):
             ax1.add_patch(mpatches.Rectangle(
                 (j - 0.42, row_idx - 0.34), 0.84, 0.68,
@@ -157,7 +150,6 @@ def build_fig2_book_oddgap6(out_pdf: Path) -> None:
     p_rem = mpatches.Patch(facecolor="#edf2f8", edgecolor="#102542", linewidth=0.7, label="Remaining restricted window")
     ax1.legend(handles=[p_par, p_spec, p_ener, p_rem], loc="upper center", frameon=True, facecolor="#ffffff", edgecolor="#000000", fontsize=5.6, ncol=1)
 
-    # Panel (b): Exact Lean-proved Gap-5 square degree-loss windows (T(2m+4) = -2k) for m in {20, 31, 44}
     ks = list(range(0, 16))
     rows_sq = [
         ("m=44\nN=187", {1, 7, 8, 9, 13, 14}),
@@ -188,8 +180,8 @@ def build_fig2_book_oddgap6(out_pdf: Path) -> None:
     ax2.spines["right"].set_visible(False)
     q0 = mpatches.Patch(facecolor="#1b76d2", edgecolor="#000000", linewidth=0.7, label="Regular (k=0) excluded (gap5_regular_uniform)")
     qx = mpatches.Patch(facecolor="#dc8969", edgecolor="#000000", linewidth=0.7, label="Excluded by gap5_square_degree_loss")
-    qo = mpatches.Patch(facecolor="#edf2f8", edgecolor="#102542", linewidth=0.7, label="Allowed surviving k values")
-    ax2.legend(handles=[q0, qx, qo], loc="upper center", frameon=True, facecolor="#ffffff", edgecolor="#000000", fontsize=5.9, ncol=1)
+    qo = mpatches.Patch(facecolor="#edf2f8", edgecolor="#102542", linewidth=0.7, label="Values remaining after these exclusions")
+    ax2.legend(handles=[q0, qx, qo], loc="upper center", frameon=True, facecolor="#ffffff", edgecolor="#000000", fontsize=5.8, ncol=1)
 
     fig.tight_layout(pad=0.75, w_pad=1.2)
     fig.savefig(out_pdf, format="pdf", bbox_inches="tight")
@@ -199,54 +191,58 @@ def build_fig2_book_oddgap6(out_pdf: Path) -> None:
 def build_fig3_classical_lifts(out_pdf: Path) -> None:
     setup_style()
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(7.0, 3.35), gridspec_kw={"width_ratios": [1.38, 1.0]}
+        1, 2, figsize=(7.0, 3.15), gridspec_kw={"width_ratios": [1.32, 1.0]}
     )
 
-    # Panel (a): All 14 Table 2 records (11 Tier A unconditional + 3 Tier B cited-base) vs live ramseygraphs.org (2026-12-23)
-    cells = [
-        "R(5,14)", "R(3,3,14)", "R(5,15)¶", "R(5,16)", "R(5,18)",
-        "R(5,19)", "R(5,22)", "R(5,23)", "R(7,17)*", "R(7,22)**",
-        "R(7,23)‡", "R(5,26)†", "R(7,23)†", "R(7,24)†",
+    # Panel (a): Complete reconciliation of all 47 Part III Lean 4.33.1 theorem conjuncts (33 uncond. + 14 cond.)
+    cats = [
+        "Selected\nformalizations",
+        "Beyond-table\nBeisel lifts",
+        "Disclosed tied /\ndominated",
+        "All Part III\ntheorems",
     ]
-    deltas = [10, 6, 12, 32, 31, 48, 84, 50, 7, 35, 3, 16, 38, 54]
-    labels = [
-        "+10 (>=277)", "+6 (>=277)", "+12 (>=313; +21 tbl)", "+32 (>=355)", "+31 (>=427)",
-        "+48 (>=469)", "+84 (>=625)", "+50 (>=661)", "+7 (>=736)", "+35 step (>=1261)",
-        "+3 dir / +8 mono", "+16 (>=717)", "+38 (>=1291)", "+54 (>=1331)",
-    ]
-    is_cond = [False] * 11 + [True] * 3
-    cols = ["#dc8969" if c else "#1b76d2" for c in is_cond]
+    uncond = [11, 10, 12, 33]
+    cond = [3, 3, 8, 14]
+    x = np.arange(len(cats))
+    w = 0.34
+    b1 = ax1.bar(x - w / 2, uncond, width=w, color="#1b76d2", edgecolor="#000000", linewidth=0.6,
+                 label="Unconditional pure-kernel Lean 4 (33)")
+    b2 = ax1.bar(x + w / 2, cond, width=w, color="#dc8969", edgecolor="#000000", linewidth=0.6,
+                 label="Conditional cited-base Lean 4 (14)")
 
-    y = np.arange(len(cells))
-    bars = ax1.barh(y, deltas, height=0.68, color=cols, edgecolor="#000000", linewidth=0.55)
-    for bar, txt in zip(bars, labels):
-        ax1.text(bar.get_width() + 1.4, bar.get_y() + bar.get_height() / 2,
-                 txt, va="center", ha="left", fontsize=6.1, color="#102542")
+    for b in b1:
+        ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.7, f"{int(b.get_height())}",
+                 ha="center", va="bottom", fontsize=7.3, fontweight="bold", color="#102542")
+    for b in b2:
+        ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.7, f"{int(b.get_height())}",
+                 ha="center", va="bottom", fontsize=7.3, fontweight="bold", color="#6b341b")
 
-    ax1.set_yticks(y)
-    ax1.set_yticklabels(cells, fontsize=6.8)
-    ax1.invert_yaxis()
-    ax1.set_xlim(0, 126)
-    ax1.set_xlabel("Strict improvement over live ramseygraphs.org baseline")
-    ax1.set_title("(a) All 14 Classical & Multicolor Records")
-    ax1.grid(axis="x", linestyle="--", linewidth=0.45, color="#cccccc")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(cats, fontsize=7.0)
+    ax1.set_ylim(0, 41)
+    ax1.set_ylabel("Lean 4 theorem conjuncts")
+    ax1.set_title("(a) Part III Lean Formalization Inventory (47 Total)")
+    ax1.grid(axis="y", linestyle="--", linewidth=0.45, color="#cccccc")
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    p1 = mpatches.Patch(facecolor="#1b76d2", edgecolor="#000000", linewidth=0.55, label="Tier A: Unconditional Lean 4 (11)")
-    p2 = mpatches.Patch(facecolor="#dc8969", edgecolor="#000000", linewidth=0.55, label="Tier B: Cited-base hypothesis (†, 3)")
-    ax1.legend(handles=[p1, p2], loc="upper right", frameon=True, facecolor="#ffffff", edgecolor="#000000", fontsize=5.9)
+    ax1.legend(loc="upper left", frameon=True, facecolor="#ffffff", edgecolor="#000000", fontsize=6.1)
+    ax1.text(
+        0.02, 0.69,
+        "0 new numerical records claimed;\nfirst Lean 4 proofs (to our knowledge)\nfor 6 tied bounds (Dec 23, 2026)",
+        transform=ax1.transAxes, fontsize=5.6, color="#222222",
+        bbox=dict(boxstyle="square,pad=0.35", facecolor="#f7f9fc", edgecolor="#888888", linewidth=0.6),
+    )
 
     # Panel (b): Lean 4.33.1 pure-kernel corpus breakdown across the 3-paper series (45 modules, 70 files)
     parts = ["Part I\nC4-Book", "Part II\nBook & SRG", "Part III\nCopy Lifts"]
     mod_counts = [17, 16, 12]
     file_counts = [17, 16, 37]
     xp = np.arange(len(parts))
-    w = 0.34
-    b1 = ax2.bar(xp - w / 2, mod_counts, width=w, color="#102542", edgecolor="#000000", linewidth=0.6, label="Lean module dirs (45)")
-    b2 = ax2.bar(xp + w / 2, file_counts, width=w, color="#0d6e5b", edgecolor="#000000", linewidth=0.6, label="Lean source files (70)")
-    for b in b1:
+    b3 = ax2.bar(xp - w / 2, mod_counts, width=w, color="#102542", edgecolor="#000000", linewidth=0.6, label="Lean module dirs (45)")
+    b4 = ax2.bar(xp + w / 2, file_counts, width=w, color="#0d6e5b", edgecolor="#000000", linewidth=0.6, label="Lean source files (70)")
+    for b in b3:
         ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.8, f"{int(b.get_height())}", ha="center", va="bottom", fontsize=7.4, fontweight="bold")
-    for b in b2:
+    for b in b4:
         ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.8, f"{int(b.get_height())}", ha="center", va="bottom", fontsize=7.4, fontweight="bold")
 
     ax2.set_xticks(xp)
@@ -265,7 +261,7 @@ def build_fig3_classical_lifts(out_pdf: Path) -> None:
 
 
 def build_visual_proof_card(out_png: Path) -> None:
-    """Create 1200x675 proof card PNG stripped of ALL PNG metadata chunks."""
+    """Create 1200x675 proof card PNG stripped of ALL PNG metadata chunks (v1.1.0)."""
     setup_style()
     fig = plt.figure(figsize=(12.0, 6.75), dpi=100, facecolor="#ffffff")
     ax = fig.add_axes([0, 0, 1, 1], facecolor="#ffffff")
@@ -273,19 +269,17 @@ def build_visual_proof_card(out_png: Path) -> None:
     ax.set_ylim(0, 675)
     ax.axis("off")
 
-    # Header band
     ax.add_patch(mpatches.Rectangle((0, 560), 1200, 115, facecolor="#102542", edgecolor="none"))
     ax.text(42, 624, "Formal Ramsey Theory Across Three Families: C4-Books, Books, and Copy Lifts",
             color="#ffffff", fontsize=20.5, fontweight="bold", va="center")
-    ax.text(42, 584, "45 Pure-Kernel Lean 4.33.1 Modules  |  Dual LRAT R(C4, B21) = 32  |  14 Live Ramsey Lower-Bound Records",
-            color="#d9e4f5", fontsize=12.6, va="center")
+    ax.text(42, 584, "45 Pure-Kernel Lean 4.33.1 Modules  |  Two-Encoding LRAT R(C4, B21) = 32  |  FRS 1978 Problem 1 & Copy-Lift Formalizations (v1.1.0)",
+            color="#d9e4f5", fontsize=11.8, va="center")
 
-    # 4 metric cards
     cards = [
         ("45", "Lean 4.33.1 Modules", "70 files, 0 sorry, leanchecker rc=0", "#1b76d2"),
-        ("R=32", "Exact R(C4, B21)", "Lean tree + dual enc1/enc2 cake_lpr", "#483e8c"),
+        ("R=32", "Exact R(C4, B21)", "Lean tree + 2-enc. cake_lpr (37 CNFs)", "#483e8c"),
         ("d = 1", "Density-One Theorems", "FRS7 C4-Book & All-Gap Book regular", "#0d6e5b"),
-        ("14", "Live World Records", "11 unconditional + 3 cited-base lifts", "#b85c38"),
+        ("47", "Copy-Lift Lean Bounds", "33 uncond. + 14 cond. (0 new records)", "#b85c38"),
     ]
     for idx, (num, title, sub, col) in enumerate(cards):
         x0 = 42 + idx * 285
@@ -294,54 +288,52 @@ def build_visual_proof_card(out_png: Path) -> None:
         ax.add_patch(mpatches.Rectangle((x0, 529), 265, 7, facecolor=col, edgecolor="none"))
         ax.text(x0 + 16, 488, num, color=col, fontsize=30, fontweight="bold", va="center")
         ax.text(x0 + 16, 446, title, color="#000000", fontsize=11.5, fontweight="bold", va="center")
-        ax.text(x0 + 16, 420, sub, color="#333333", fontsize=9.1, va="center")
+        ax.text(x0 + 16, 420, sub, color="#333333", fontsize=8.9, va="center")
 
-    # 3 Part summary boxes
     boxes = [
         ("Part I: C4 vs Books (17 Modules)", [
             "- Disproves FRS 1978 q^2+q+4 for open",
             "  prime powers q>=7, q!=11 (q=4,5 prior).",
-            "- q=11 iff Lift45 (c=5, c=7 excluded).",
-            "- Formalized Li-Lin-Peng family + new",
-            "  composite Mersenne B210=241, B3906=4033.",
-            "- Exact R(C4, B21)=32 (dual cake_lpr) &",
-            "  R(C4, B41)=56 + 6 new lower witnesses.",
+            "- q=11: counts c=5,7 excluded -> Lift45",
+            "  (45 triangles or 5 triangles + 20 hex.).",
+            "- Formalized Li-Lin-Peng + new composite",
+            "  Mersenne B210=241, B3906=4033, B64770.",
+            "- Exact R(C4,B21)=32 (2-enc. cake_lpr) &",
+            "  R(C4,B41)=56 + 6 new lower witnesses.",
         ], "#1b76d2"),
         ("Part II: Books & SRG (16 Modules)", [
             "- All-gap density-1 regular exclusion.",
-            "- Gap-3 unconditional (m+2 non-square) &",
-            "  Gap-4 unique m=66; Gap-5 mod-4 complete.",
-            "- Fermat-prime & prime-pair SRG uniqueness.",
+            "- Gap-3 re-formalization (crediting Kazuya",
+            "  H PR #203); Gap-4 unique m=66; Gap-5.",
+            "- Fermat-prime & prime-pair SRG parameter",
+            "  rigidity (4 known Fermat primes).",
             "- Odd Gap-6: h=3 excluded at N=41; N=49",
             "  h=3 forces 76<=D_R<=136, D_R=4 mod 6.",
-            "- B(3,14) caps (open) + 13 C99 2-blk UNSATs.",
+            "- B(3,14) caps (open) + 13 C99 configs.",
         ], "#0d6e5b"),
-        ("Part III: Copy Lifts (12 Modules)", [
-            "- Zero-deletion odd-s 5-copy & 6-copy.",
-            "- Unconditional Lean records vs RG live:",
-            "  R(5,14)>=277, R(3,3,14)>=277, R(5,15)>=313,",
-            "  R(5,16)>=355, R(5,18)>=427, R(5,19)>=469,",
-            "  R(5,22)>=625, R(5,23)>=661, R(7,17)>=736*,",
-            "  R(7,22)>=1261, R(7,23)>=1256 (mono 1261).",
-            "- Cited-base: R(5,26)>=717, R(7,23/24) 1291/1331.",
-            "  *First Lean proof (matches pending RG 7-17-735-1).",
+        ("Part III: Copy-Lift Formalizations (12 Mod.)", [
+            "- Formalizes Beisel 6-copy & jamesal1 lift.",
+            "- New odd-s 5-copy & hitting-set deletion",
+            "  (pentagon 6N-2|D|, anti-heptagon 5N-|H|).",
+            "- First Lean 4 proofs (to our knowledge):",
+            "  R(3,3,14)>=277 (Beisel), R(7,17)>=736 (Jang),",
+            "  R(5,14)>=277, R(5,15)>=313, R(5,23)>=661",
+            "  (jamesal1 lift/Mitchell), R(5,19)>=469.",
+            "- 0 new numerical records claimed; 47 total.",
         ], "#b85c38"),
     ]
     for idx, (hdr, lines, col) in enumerate(boxes):
         x0 = 42 + idx * 380
         ax.add_patch(mpatches.Rectangle((x0, 74), 358, 308, facecolor="#ffffff", edgecolor="#000000", linewidth=1.0))
         ax.add_patch(mpatches.Rectangle((x0, 375), 358, 7, facecolor=col, edgecolor="none"))
-        ax.text(x0 + 14, 351, hdr, color="#102542", fontsize=11.6, fontweight="bold", va="center")
-        step = 30.5 if len(lines) == 8 else 34
+        ax.text(x0 + 14, 351, hdr, color="#102542", fontsize=11.3, fontweight="bold", va="center")
+        step = 30.5
         for k, ln in enumerate(lines):
-            fs = 8.2 if ln.strip().startswith("*") else 9.1
-            fc = "#444444" if ln.strip().startswith("*") else "#000000"
-            ax.text(x0 + 14, 318 - k * step, ln, color=fc, fontsize=fs, va="center")
+            ax.text(x0 + 14, 318 - k * step, ln, color="#000000", fontsize=8.8, va="center")
 
-    # Footer
     ax.add_patch(mpatches.Rectangle((0, 0), 1200, 52, facecolor="#f0f4f8", edgecolor="none"))
-    ax.text(42, 26, "Christopher Hamilton (ORCID: 0009-0007-5367-8615)  |  Three-Paper Pure-Math Series & Verification Archive  |  2026-12-23",
-            color="#102542", fontsize=10.2, va="center")
+    ax.text(42, 26, "Christopher Hamilton (ORCID: 0009-0007-5367-8615)  |  Three-Paper Pure-Math Series & Verification Archive (v1.1.0)  |  2026-12-23",
+            color="#102542", fontsize=10.0, va="center")
 
     buf = io.BytesIO()
     fig.savefig(buf, format="png", dpi=100)
@@ -362,7 +354,7 @@ def main() -> int:
         card_out = Path(sys.argv[2])
         card_out.parent.mkdir(parents=True, exist_ok=True)
         build_visual_proof_card(card_out)
-    print("FIGURES_AND_CARD_V24_BUILT_OK")
+    print("FIGURES_AND_CARD_V110_BUILT_OK")
     return 0
 
 

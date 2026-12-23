@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=0.84in]{geometry}
+\usepackage[margin=0.80in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -13,85 +13,95 @@
 
 \definecolor{linkblue}{HTML}{0071BC}
 \hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
-  pdftitle={Paper III: Universal Copy-Lift Ramsey Lower Bounds via Ordered-Pentagon and Anti-Heptagon Deletion Surgery},
+  pdftitle={Paper III: Formal Ramsey Copy Constructions and Hitting-Set Deletion Theorems in Lean 4},
   pdfauthor={Christopher Hamilton}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Paper III: Universal Copy-Lift Ramsey Lower Bounds\\via Ordered-Pentagon and Anti-Heptagon Deletion Surgery}
+\title{Paper III: Formal Ramsey Copy Constructions\\and Hitting-Set Deletion Theorems in Lean~4}
 \author{Christopher Hamilton\thanks{ORCID: 0009-0007-5367-8615. Independent researcher, Plant City, Florida, USA.}}
-\date{December 23, 2026}
+\date{December 23, 2026 (v1.1.0)}
 
 \begin{document}
 \sloppy
 \maketitle
 
 \begin{abstract}
-Part~III of our three-paper formal Ramsey series develops a pure-kernel Lean~4.33.1 framework ($12$ modules, $37$ source files, zero \texttt{sorry}, \texttt{leanchecker} exit~$0$, standard axioms only) for zero-deletion odd-$s$ $5$-copy lifts, $6$-copy multicolor lifts, ordered-pentagon ($s = 5$) deletion surgery, and anti-heptagon ($s = 7$) deletion surgery. Audited against live December~23, 2026 tables, \texttt{/new} submissions, and \texttt{/review} queues on \texttt{ramseygraphs.org} and Radziszowski's Dynamic Survey (Rev.~18), our framework establishes eleven unconditional pure-kernel lower-bound records—$R(5,14)\ge 277$, $R(3,3,14)\ge 277$, $R(5,15)\ge 313$ ($+12$ over W.~Mitchell's December~23 submission $301$; $+21$ over table $292$), $R(5,16)\ge 355$, $R(5,18)\ge 427$, $R(5,19)\ge 469$, $R(5,22)\ge 625$, $R(5,23)\ge 661$, $R(7,17)\ge 736$ (first pure-kernel Lean proof, matching pending unchecked \texttt{7-17-735-1} by Byungkun Jang), $R(7,22)\ge 1261$ ($+35$ over step-rule $1226$), and $R(7,23)\ge 1256$ ($\ge 1261$ by monotonicity)—plus ten unconditional multicolor bounds beyond the \texttt{ramseygraphs.org} table up to $9{,}072$ vertices ($R(3,3,4,25)\ge 9073$), and three strictly separated explicit-hypothesis cited-base records ($R(5,26)\ge 717$ assuming $\alpha(G_{140})<23$, $R(7,23)\ge 1291$ assuming $\alpha(G_{258})<20$, $R(7,24)\ge 1331$ assuming $\alpha(G_{266})<21$). All twenty tied or dominated synthesis corollaries and overlapping bounds are explicitly disclosed and excluded from record counts.
+Part~III of our three-paper formal Ramsey series develops a pure-kernel Lean~4.33.1 corpus ($12$ modules, $37$ source files, zero \texttt{sorry}, \texttt{leanchecker} exit~$0$, standard axioms only) for Ramsey copy-lift constructions and hitting-set deletion surgery. We formalize in pure-kernel Lean~4 the six-copy multicolor construction of Beisel (November~29, 2026, Theorem~1, $t = 6$) and the ordered six-label lift documented by \texttt{jamesal1} (\texttt{ramsey\_records} v1.1.0, \texttt{proofs/ORDERED.md}, December~23, 2026, 07:03~UTC), and prove three general construction and deletion extensions: a zero-deletion odd-$s$ five-copy lift $(N, 2t+1, k) \mapsto (5N, 5t, k+3)$ for $t \ge 1$, ordered-pentagon hitting-set deletion ($6N - 2|D|$ vertices), and anti-heptagon hitting-set deletion for $K_4$-free bases ($5N - |H|$ vertices, distinct from the $4n + 3|C|$ heptagon gluing of Jang formalized in \texttt{jamesal1}'s \texttt{proofs/Hept4.lean}). Reconciling all $47$ formalized lower-bound conjuncts ($33$ unconditional and $14$ conditional on explicit base-graph independence hypotheses) against contemporaneous prior art as of December~23, 2026, we claim zero new numerical world records in Part~III. Instead, we establish—to our knowledge as of December~23, 2026—the first pure-kernel Lean~4 formal proofs of $R(3,3,14)\ge 277$ (crediting Beisel, whose explicit direct check used $270$ vertices), $R(5,14)\ge 277$, $R(5,15)\ge 313$, and $R(5,23)\ge 661$ (crediting \texttt{jamesal1}'s ordered lift and W.~Mitchell's same-day unchecked \texttt{ramseygraphs.org} uploads), $R(5,19)\ge 469$ (crediting \texttt{jamesal1} v1.1.0, below Mitchell's unchecked $487$), and $R(7,17)\ge 736$ (crediting B.~Jang's November~30 unchecked upload \texttt{7-17-735-1}), together with formal Lean~4 floors and full provenance disclosure for all remaining corollaries.
 \end{abstract}
 
-\section{Universal Copy-Lift and Deletion-Surgery Theorems}
+\section{Copy-Lift Formalizations and Hitting-Set Deletion Theorems}
 
-Let $\mathrm{CliqueGraph}(N, s, t)$ denote a $K_s$-free graph on $N$ vertices with independence number strictly below $t$, and similarly $\mathrm{Color3Graph}$ and $\mathrm{MultiColorGraph}$ for multicolor colorings.
+Copy constructions extending small Ramsey witnesses into larger parameter regimes have a rich literature from classical quadrupling \cite{XXER2004} through recent $n$-copy, gluing, and Lean-formalized frameworks by Beisel \cite{Beisel2026a,Beisel2026b}, Jang \cite{Jang2026}, Mitchell \cite{Mitchell2026a}, and \texttt{jamesal1} \cite{Jamesal2026} (whose \texttt{proofs/ORDERED.md} introduced the ordered six-label lift and forbidden ordered pentagon, and whose \texttt{proofs/Hept4.lean} formalized Jang's $4n + 3|C|$ seven-cycle gluing $R(k+1, 2p) \ge 4R(k, p) + 3k - 6$). Let $\mathrm{CliqueGraph}(N, s, t)$ denote a $K_s$-free graph on $N$ vertices with independence number strictly below $t$, and similarly $\mathrm{Color3Graph}$ and $\mathrm{MultiColorGraph}$ for multicolor colorings.
 
-\begin{theorem}[Universal Odd-$s$ Five-Copy, Six-Copy, and Deletion Surgery]
-In pure-kernel Lean~4.33.1 (\texttt{ClassicalAllSObstructionsAndDeletions}, \texttt{UniversalCopyLiftsAllS}, \texttt{PentagonDeletion}, and \texttt{AntiHeptagonDeletion}):
+\begin{theorem}[Formalized Copy Lifts and Hitting-Set Deletion Surgery]
+In pure-kernel Lean~4.33.1 (\texttt{ClassicalCopyLifts}, \texttt{UniversalCopyLiftsAllS}, \texttt{ClassicalAllSObstructionsAndDeletions}, \texttt{PentagonDeletion}, and \texttt{AntiHeptagonDeletion}):
 \begin{enumerate}
-\item \textbf{Zero-deletion odd-$s$ $5$-copy lift (\texttt{r\_five\_copy\_odd\_s} in \texttt{ClassicalAllSObstructionsAndDeletions}):} For every integer $t \ge 1$ (odd red clique parameter $2t+1 \ge 3$), every $\mathrm{CliqueGraph}(N, 2t+1, k)$ lifts unconditionally with zero vertex deletions to $\mathrm{CliqueGraph}(5N, 5t, k+3)$ (and $6$-copy lifts in \texttt{UniversalCopyLiftsAllS} and \texttt{AntiHeptagonDeletion} produce $(6, k+3)$ for $k \ge 4$, $(12, k+3)$, $(3, s, k+3)$, and general $r$-color lifts).
-\item \textbf{Ordered-pentagon deletion (\texttt{r\_5\_k\_add\_3\_pentagon\_deletion} in \texttt{PentagonDeletion}):} For any integer $k \ge 4$ and any triangle-free base graph $G$ on $N$ vertices with $\alpha(G) < k$, deleting any vertex hitting set $D \subseteq \mathbb{Z}_3 \times V(G)$ meeting all three cyclic rotations of every bad ordered pentagon yields a $(K_5, \overline{K_{k+3}})$-free graph on $6N - 2|D|$ vertices.
-\item \textbf{Anti-heptagon deletion (\texttt{r\_7\_k\_add\_3\_anti\_heptagon\_deletion} in \texttt{AntiHeptagonDeletion}):} For any $K_4$-free base graph $G$ on $N$ vertices with $\alpha(G) < k$, deleting any hitting set $H \subseteq \mathbb{Z}_5 \times V(G)$ meeting all five cyclic rotations of every bad anti-heptagon yields a $(K_7, \overline{K_{k+3}})$-free graph on $5N - |H|$ vertices.
+\item \textbf{Formalization of Beisel's six-copy multicolor lift and color merges:} Formalizing Theorem~1 ($t = 6$) of Beisel \cite{Beisel2026a} (\texttt{multicolor\_six\_copy\_step} and \texttt{r\_3\_s\_k\_add\_3\_six\_copy} in \texttt{UniversalCopyLiftsAllS}, and \texttt{r\_3\_s\_m\_add\_3\_six\_copy} in \texttt{ClassicalCopyLifts} for $m \ge 4$), every $\mathrm{MultiColorGraph}(N, [c_1, \dots, c_r], k)$ lifts to $\mathrm{MultiColorGraph}(6N, [3, c_1, \dots, c_r], k+3)$. Merging colors via $R(3,3) = 6$ and the general all-$s$ template (\texttt{r\_six\_copy\_all\_s}, $s \ge 2$) maps $\mathrm{CliqueGraph}(N, s, k)$ to $\mathrm{CliqueGraph}(6N, 3s - 3, k+3)$ (including $(3, k) \mapsto (6, k+3)$ for $k \ge 4$ and $(5, k) \mapsto (12, k+3)$).
+\item \textbf{Zero-deletion odd-$s$ five-copy lift (\textnormal{\texttt{r\_five\_copy\_odd\_s}} in \textnormal{\texttt{ClassicalAllSObstructionsAndDeletions}}):} Whereas the general five-copy template \texttt{r\_five\_copy\_all\_s} (\texttt{UniversalCopyLiftsAllS}) maps $\mathrm{CliqueGraph}(N, s, k)$ to clique bound $\lfloor 5(s-1)/2 \rfloor + 1$ (which equals $5t + 1$ for odd $s = 2t + 1$), \texttt{r\_five\_copy\_odd\_s} strictly strengthens the clique threshold to $5t$ via an odd-$s$ obstruction argument: for every integer $t \ge 1$, every $\mathrm{CliqueGraph}(N, 2t+1, k)$ lifts unconditionally with zero vertex deletions to $\mathrm{CliqueGraph}(5N, 5t, k+3)$. On the tested bases below, the resulting two-color outputs ($R(10, 26) \ge 3301$, $R(15, 25) \ge 6301$) are numerically dominated by known bounds.
+\item \textbf{Formalization of \textnormal{\texttt{jamesal1}}'s ordered six-label lift and ordered-pentagon deletion (\textnormal{\texttt{PentagonDeletion}}):} Let $G$ be a triangle-free graph on $N$ vertices with $\alpha(G) < k$ ($k \ge 4$). Define a \emph{bad ordered pentagon} in $G$ as five ordered vertices $a < b < c < d < e$ with red edges $ac, ad, bd, be, ce$ (the exact forbidden configuration of \texttt{jamesal1} \cite{Jamesal2026}, \texttt{proofs/ORDERED.md}). Formalizing \texttt{jamesal1}'s single-order zero-deletion lift (\texttt{ClassicalCopyLifts}) and extending it via hitting-set deletion (\texttt{r\_5\_k\_add\_3\_pentagon\_deletion}): deleting any vertex hitting set $D \subseteq \mathbb{Z}_3 \times V(G)$ meeting all three cyclic rotations $\{(r,a),(r+1,b),(r+2,c),(r,d),(r+1,e)\}$ ($r \in \mathbb{Z}_3$) of every bad ordered pentagon yields a $(K_5, \overline{K_{k+3}})$-free graph on $6N - 2|D|$ vertices.
+\item \textbf{Anti-heptagon deletion for $K_4$-free bases (\textnormal{\texttt{AntiHeptagonDeletion}}):} Let $G$ be a $K_4$-free graph on $N$ vertices with $\alpha(G) < k$. Define a \emph{bad anti-heptagon} as seven strictly ordered vertices $v_0 < v_1 < \dots < v_6$ such that every pair $(v_a, v_b)$ with $a, b \in \mathbb{Z}_7$ non-adjacent on the $7$-cycle ($a \ne b$, $a + 1 \ne b$, $b + 1 \ne a$) is a red edge of $G$. Deleting any hitting set $H \subseteq \mathbb{Z}_5 \times V(G)$ meeting all five cyclic rotations $\{(r + j \bmod 5, v_j) : j \in \mathbb{Z}_7\}$ ($r \in \mathbb{Z}_5$) of every bad anti-heptagon yields a $(K_7, \overline{K_{k+3}})$-free graph on $5N - |H|$ vertices (\texttt{r\_7\_k\_add\_3\_anti\_heptagon\_deletion}). Unlike \texttt{jamesal1}'s \texttt{Hept4.lean} \cite{Jamesal2026} (which doubles the independence parameter via Jang's $4n+3|C|$ seven-cycle gluing), this construction increments the independence bound by $+3$ via $5$-copy anti-heptagon deletion.
 \end{enumerate}
 \end{theorem}
 
-\section{Live-Audited World Records and Full Corollary Disclosure}
+\section{Numerical Consequences, Prior Art, and Full Reconciliation}
 
-Every bound in \texttt{ClassicalR5\_26AndPaper3Synthesis.lean} lifts Ramsey witness graphs credited to G.~Exoo \cite{Exoo2013} (\texttt{3-11-46-1}, \texttt{3-16-81-1}, \texttt{3-20-110-1}), A.~Nagda, P.~Raghavan, and A.~Thakurta (\texttt{4-14-147-1} and $(3,k)$ bases), M.~Kolodyazhny, S.~Coniglio et al., Charlie (Hok~Pun)~Yu (\texttt{4-20-251-1}), \texttt{jamesal1}, and \texttt{ste-al}, and was audited on December~23, 2026 against all $301$ cells of \texttt{ramseygraphs.org/numbers}, the \texttt{ramseygraphs.org/review} queue, \texttt{ramseygraphs.org/new}, Radziszowski's Dynamic Survey \cite{DS1rev18}, Dauth \cite{Dauth2026}, and Angeltveit--McKay \cite{AM2024}. Tier~A bounds are completely unconditional inside Lean~4; Tier~B bounds prove triangle- or $K_4$-freeness and exact hitting-set deletion inside pure-kernel Lean~4 while explicitly assuming the cited base graph's independence bound ($\alpha(G_{140}) < 23$ for \texttt{r\_5\_26\_ge\_717\_of\_base}, $\alpha(G_{258}) < 20$ for \texttt{r\_7\_23\_ge\_1291\_of\_base}, and $\alpha(G_{266}) < 21$ for \texttt{r\_7\_24\_ge\_1331\_of\_base}).
+Every theorem in \texttt{ClassicalR5\_26AndPaper3Synthesis.lean} lifts explicit base graphs credited to G.~Exoo \cite{Exoo2013} (\texttt{3-11-46-1}, \texttt{3-16-81-1}, \texttt{3-20-110-1}), A.~Nagda, P.~Raghavan, and A.~Thakurta (\texttt{4-14-147-1} and $(3,k)$ bases), M.~Kolodyazhny, S.~Coniglio et al., Charlie (Hok~Pun)~Yu (\texttt{4-20-251-1}), \texttt{jamesal1}, and \texttt{ste-al}. Reconciling all $47$ conjuncts ($33$ unconditional, $14$ conditional) against primary sources published prior to our December~23, 2026 16:31:05~UTC v1.0.0 release—including Beisel \cite{Beisel2026a} (November~29), B.~Jang \cite{Jang2026} (November~30), \texttt{jamesal1/ramsey\_records} v1.1.0 \cite{Jamesal2026} (December~23, 07:03:57~UTC), and W.~Mitchell's same-day unchecked \texttt{ramseygraphs.org} uploads \cite{Mitchell2026b} (December~23, 14:38--16:31~UTC)—shows that \textbf{none of the $14$ headline bounds in Table~\ref{tab:p3-formalizations} is a new numerical world record}. In particular, on all four $s = 5$ deletion-surgery parameters ($R(5,16/18/19/22)$), Mitchell's same-day unchecked uploads achieved strictly larger bounds than our pentagon-deletion constructions (for $R(5,18)$, our deletion construction uses $73$ base vertices with $6$ deleted pairs giving $426$ vertices, whereas Mitchell's $432$-vertex upload corresponds to $6\cdot 72$ vertices). The three explicit-hypothesis reductions (assuming $\alpha(G_{140}) < 23$, $\alpha(G_{258}) < 20$, and $\alpha(G_{266}) < 21$) are likewise numerically superseded by \texttt{jamesal1} v1.1.0 ($757$, $1501$, and $1763$).
 
 \begin{table}[htbp]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{llcccc}
+\setlength{\tabcolsep}{2.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcll@{}}
 \toprule
-Tier & Number & Live \texttt{ramseygraphs.org} & Proved bound & Gain & Lean theorem \\
+Ramsey no. & Lean bound & Contemporaneous bound (Dec~23, 2026) & Status \& Lean theorem \\
 \midrule
-A (Uncond.) & $R(5, 14)$ & $267$ (Kuznetsov 2016) & $\ge 277$ & $+10$ & \texttt{r\_5\_14\_ge\_277} \\
-A (Uncond.) & $R(3, 3, 14)$ & $271$ (Beisel 2026) & $\ge 277$ & $+6$ & \texttt{r\_3\_3\_14\_ge\_277} \\
-A (Uncond.) & $R(5, 15)$ & $301$ (Mitchell$^\P$; tbl.\ $292$) & $\ge 313$ & $+12^\P$ ($+21$) & \texttt{r\_5\_15\_ge\_313} \\
-A (Uncond.) & $R(5, 16)$ & $323$ (Kuznetsov) & $\ge 355$ & $+32$ & \texttt{r\_5\_16\_ge\_355} \\
-A (Uncond.) & $R(5, 18)$ & $396$ (DS1 survey) & $\ge 427$ & $+31$ & \texttt{r\_5\_18\_ge\_427} \\
-A (Uncond.) & $R(5, 19)$ & $421$ (\texttt{jamesal1}) & $\ge 469$ & $+48$ & \texttt{r\_5\_19\_ge\_469} \\
-A (Uncond.) & $R(5, 22)$ & $541$ (\texttt{ste-al}) & $\ge 625$ & $+84$ & \texttt{r\_5\_22\_ge\_625} \\
-A (Uncond.) & $R(5, 23)$ & $611$ (\texttt{jamesal1}) & $\ge 661$ & $+50$ & \texttt{r\_5\_23\_ge\_661} \\
-A (Uncond.) & $R(7, 17)$ & $729$ (pend.\ $736^*$ Jang) & $\ge 736$ & $+7^*$ & \texttt{r\_7\_17\_ge\_736} \\
-A (Uncond.) & $R(7, 22)$ & unlisted (step $1226^{**}$) & $\ge 1261$ & $+35^{**}$ & \texttt{r\_7\_22\_ge\_1261} \\
-A (Uncond.) & $R(7, 23)$ & $1253$ (formula) & $\ge 1256$ ($\ge 1261^\ddagger$) & $+3$ ($+8$) & \texttt{r\_7\_23\_ge\_1256} \\
+$R(5, 14)$ & $\ge 277$ & $277$ (Mitchell 14:38Z, unchk.\ \cite{Mitchell2026b}); $271$ \cite{Jamesal2026}; $267$ \cite{Kuznetsov2016} & First Lean~4$^*$; \texttt{r\_5\_14\_ge\_277} \\
+$R(3, 3, 14)$ & $\ge 277$ & $277$ (Beisel Nov~29, Thm.~1/Tbl.~1/Cor.~3 \cite{Beisel2026a}; expl.\ $271$) & First Lean~4$^*$; \texttt{r\_3\_3\_14\_ge\_277} \\
+$R(5, 15)$ & $\ge 313$ & $313$ (Mitchell 14:38Z, unchk.\ \cite{Mitchell2026b}); $292$ (Kuznetsov) & First Lean~4$^*$; \texttt{r\_5\_15\_ge\_313} \\
+$R(5, 16)$ & $\ge 355$ & $361$ (Mitchell 14:39Z, unchk.\ \cite{Mitchell2026b}); $337$ \cite{Jamesal2026} & Lean floor ($<361$); \texttt{r\_5\_16\_ge\_355} \\
+$R(5, 18)$ & $\ge 427$ & $433$ (Mitchell 14:49Z, unchk.\ \cite{Mitchell2026b}); $421$ \cite{Jamesal2026} & Lean floor ($<433$); \texttt{r\_5\_18\_ge\_427} \\
+$R(5, 19)$ & $\ge 469$ & $487$ (Mitchell 15:47Z, unchk.\ \cite{Mitchell2026b}); $469$ \cite{Jamesal2026} & First Lean $469^*$ ($<487$); \texttt{r\_5\_19\_ge\_469} \\
+$R(5, 22)$ & $\ge 625$ & $631$/$649$ (Mitchell 15:48Z/16:31Z, unchk.\ \cite{Mitchell2026b}); $601$ \cite{Jamesal2026} & Lean floor ($<631$); \texttt{r\_5\_22\_ge\_625} \\
+$R(5, 23)$ & $\ge 661$ & $661$ (Mitchell 15:28Z, unchk.\ \cite{Mitchell2026b}); $637$ \cite{Jamesal2026} & First Lean~4$^*$; \texttt{r\_5\_23\_ge\_661} \\
+$R(7, 17)$ & $\ge 736$ & $736$ (Jang Nov~30, unchk.\ \texttt{7-17-735-1} \cite{Jang2026}); $729$ \cite{DS1rev18} & First Lean~4$^*$; \texttt{r\_7\_17\_ge\_736} \\
+$R(7, 22)$ & $\ge 1261$ & $1501$ (\texttt{jamesal1} v1.1.0, Dec~23 07:03Z \cite{Jamesal2026}) & Lean floor ($<1501$); \texttt{r\_7\_22\_ge\_1261} \\
+$R(7, 23)$ & $\ge 1256$ ($1261^\ddagger$) & $1501$ (\texttt{jamesal1} \cite{Jamesal2026}, monotonicity from $R(7,22)$) & Lean floor ($<1501$); \texttt{r\_7\_23\_ge\_1256} \\
 \midrule
-B ($\alpha(G_{140})<23$) & $R(5, 26)$ & $701$ (\texttt{ste-al}) & $\ge 717$ & $+16$ & \texttt{r\_5\_26\_ge\_717\_of\_base} \\
-B ($\alpha(G_{258})<20$) & $R(7, 23)$ & $1253$ (formula) & $\ge 1291$ & $+38$ & \texttt{r\_7\_23\_ge\_1291\_of\_base} \\
-B ($\alpha(G_{266})<21$) & $R(7, 24)$ & $1277$ (pend.\ $1280^\S$ \texttt{jamesal1}) & $\ge 1331$ & $+54$ ($+51^\S$) & \texttt{r\_7\_24\_ge\_1331\_of\_base} \\
+$R(5, 26)^\dagger$ & $\ge 717$ (cond.) & $757$ (\texttt{jamesal1} v1.1.0, Dec~23 07:03Z \cite{Jamesal2026}) & Superseded cond.; \texttt{r\_5\_26\_ge\_717\_of\_base} \\
+$R(7, 23)^\dagger$ & $\ge 1291$ (cond.) & $1501$ (\texttt{jamesal1} \cite{Jamesal2026}, monotonicity) & Superseded cond.; \texttt{r\_7\_23\_ge\_1291\_of\_base} \\
+$R(7, 24)^\dagger$ & $\ge 1331$ (cond.) & $1763$ (\texttt{jamesal1} v1.1.0, Dec~23 07:03Z \cite{Jamesal2026}) & Superseded cond.; \texttt{r\_7\_24\_ge\_1331\_of\_base} \\
 \bottomrule
-\end{tabular}
-\caption{Fourteen live-audited Part~III records (Tier~A unconditional pure-kernel vs.\ Tier~B explicit cited-base independence hypotheses). $^\P$Live December~23 \texttt{/new} submission \texttt{5-15-300-1} by W.~Mitchell ($301$; $+12$ gain, $+21$ vs.\ table $292$). $^*$First pure-kernel Lean~4 proof, matching pending unchecked \texttt{7-17-735-1} by Byungkun Jang. $^{**}$Exceeds step-rule $1226$ ($+35$), $R(7,21)\ge 1214$ ($+47$), and live $R(7,23)\ge 1253$ ($+8$). $^\ddagger$Follows unconditionally from \texttt{r\_7\_22\_ge\_1261}. $^\S$Beats both table $1277$ ($+54$) and pending \texttt{7-24-1279-1} ($+51$).}
+\end{tabular}%
+}
+\caption{Fourteen selected lower-bound formalizations in Part~III (no new numerical world records claimed; all contemporaneous prior art credited explicitly). $^*$To our knowledge as of December~23, 2026, first pure-kernel Lean~4 formal proof of this individual bound (Beisel's explicit check for $R(3,3,14)$ used $270$ vertices; Mitchell's and Jang's \texttt{ramseygraphs.org} uploads carry ``Not machine-checked: $n > 200$''). $^\ddagger$Follows unconditionally from \texttt{r\_7\_22\_ge\_1261} by monotonicity. $^\dagger$Explicit-hypothesis conditional reductions assuming $\alpha(G_{140})<23$, $\alpha(G_{258})<20$, and $\alpha(G_{266})<21$, respectively; all three are numerically superseded by \texttt{jamesal1} v1.1.0.}
+\label{tab:p3-formalizations}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{../figures/fig3_classical_copy_lifts.pdf}
-\caption{All $14$ Part~III world-record improvements over live \texttt{ramseygraphs.org} baselines and total Lean~4.33.1 corpus breakdown.}
+\caption{Complete reconciliation of all $47$ Part~III pure-kernel Lean~4.33.1 theorem conjuncts ($33$ unconditional, $14$ conditional; zero numerical records claimed) and total series corpus breakdown ($45$ modules, $70$ source files).}
 \end{figure}
 
-\begin{remark}[Unconditional beyond-table bounds, all twenty tied/dominated corollaries, and exclusions]
-Ten further unconditional pure-kernel multicolor bounds lie beyond the \texttt{ramseygraphs.org} table: $R(3,3,18)\ge 439$, $R(3,3,19)\ge 487$, $R(3,3,22)\ge 649$, $R(3,3,23)\ge 661$, $R(3,4,17)\ge 883$, $R(3,4,22)\ge 1513$, $R(3,5,26)\ge 3961$, $R(3,7,25)\ge 7561$, $R(3,3,3,26)\ge 3961$, and $R(3,3,4,25)\ge 9073$ (plus three conditional multicolor bounds $R(3,5,29)\ge 4297$, $R(3,4,23)\ge 1549$, $R(3,4,24)\ge 1597$). These are reported as formally verified Lean consequences rather than optimal bounds: applying our $6$-copy lift to public \texttt{ramseygraphs.org} base graphs yields stronger (not yet Lean-formalized) computational bounds such as $R(3,4,17)\ge 901$ (\texttt{4-14-150-1}), $R(3,3,23)\ge 673$ (\texttt{3-20-112-1}), and $R(3,3,3,26)\ge 4033$.
-We explicitly disclose all $12$ unconditional and $8$ conditional remaining conjuncts in \texttt{ClassicalR5\_26AndPaper3Synthesis.lean} as non-record bounds: $R(3,3,16)\ge 361$ (Tier~A) and $R(3,3,26)\ge 841$ (Tier~B, conditional on $\alpha(G_{140})<23$) tie \texttt{ramseygraphs.org}; $R(3,4,23)\ge 1507$ (Tier~A) is dominated by our own $R(3,4,22)\ge 1513$; $R(6,22)\ge 649$, $R(6,23)\ge 661$ (Tier~A), and $R(6,26)\ge 841$ (Tier~B) are dominated by Su Wenlong et al.\ ($R(6,22)\ge 1070$); $R(8,22)\ge 1261$, $R(8,23)\ge 1256$ (Tier~A) and $R(8,23)\ge 1291$, $R(8,24)\ge 1331$ (Tier~B) are dominated by $1631..1691$; $R(9,22)\ge 1513$, $R(9,23)\ge 1507$ (Tier~A) and $R(9,23)\ge 1549$, $R(9,24)\ge 1597$ (Tier~B) are dominated by $R(9,20)\ge 1681$ and $R(9,24)\ge 2441$; $R(10,26)\ge 3301$ (Tier~A) is dominated by step-rule $3331$/BEFS $3330$ and W.~Mitchell \texttt{9-26-3636-1} $= 3637$; $R(10,29)\ge 3581$ (Tier~B) is dominated by $R(10,28)\ge 4061$; $R(12,26)\ge 3961$ (Tier~A) and $R(12,29)\ge 4297$ (Tier~B) are dominated by W.~Mitchell \texttt{11-21-4710-1} $= 4711$; $R(15,25)\ge 6301$ (Tier~A) is dominated by $R(15,15)+R(15,11)-1 \ge 6797$ via $R(15,11)\ge R(10,15)\ge 1313$ \cite{DS1rev18}; and $R(18,25)\ge 7561$ (Tier~A) is dominated by Luo Haipeng et al.\ ($R(18,18)\ge 11005$). Computational $5$-copy lifts on $R(5,36..52)$ are excluded due to overlap with \texttt{ste-al} (December~19, 2026) and W.~Mitchell ($R(5,31)\ge 1833$, December~23, 2026).
+\begin{remark}[Full reconciliation of all remaining thirty-three synthesis conjuncts]
+Ten unconditional Lean-verified multicolor corollaries of Beisel's Theorem~1 ($t = 6$, \cite{Beisel2026a}) lie beyond the \texttt{ramseygraphs.org} table—$R(3,3,18)\ge 439$, $R(3,3,19)\ge 487$, $R(3,3,22)\ge 649$, $R(3,3,23)\ge 661$, $R(3,4,17)\ge 883$, $R(3,4,22)\ge 1513$, $R(3,5,26)\ge 3961$, $R(3,7,25)\ge 7561$, $R(3,3,3,26)\ge 3961$, and $R(3,3,4,25)\ge 9073$—together with three conditional multicolor corollaries ($R(3,5,29)\ge 4297$, $R(3,4,23)\ge 1549$, $R(3,4,24)\ge 1597$). None is claimed as a new numerical record; moreover, for several parameters, applying Beisel's theorem directly to base bounds in \texttt{jamesal1} v1.1.0 \cite{Jamesal2026} already yields strictly stronger (not yet Lean-formalized) deductions including $R(3,3,23)\ge 685$ (from $R(3,20)\ge 115$), $R(3,4,17)\ge 907$ (from $R(4,14)\ge 152$), $R(3,7,25)\ge 9001$ (from $R(7,22)\ge 1501$), $R(3,3,3,26)\ge 4105$, and $R(3,5,29)\ge 4591$ (via Beisel's five-copy lift from $R(5,27)\ge 919$), while our conditional $R(3,4,23)\ge 1549$ matches $6\cdot 258+1$ from \texttt{jamesal1}'s December~3 bound $R(4,20)\ge 259$ \cite{Jamesal2026}.
+The final $12$ unconditional and $8$ conditional conjuncts in \texttt{ClassicalR5\_26AndPaper3Synthesis.lean} are all tied or dominated non-record bounds: $R(3,3,16)\ge 361$ (Beisel Corollary~3 \cite{Beisel2026a}) and $R(3,3,26)\ge 841$ (conditional on $\alpha(G_{140})<23$) tie existing entries; $R(3,4,23)\ge 1507$ is dominated by $R(3,4,22)\ge 1513$; $R(6,22)\ge 649$, $R(6,23)\ge 661$, and $R(6,26)\ge 841$ (cond.) are dominated by Su Wenlong et al.\ ($R(6,22)\ge 1070$ \cite{DS1rev18}); $R(8,22)\ge 1261$, $R(8,23)\ge 1256$, and $R(8,23/24)$ ($1291/1331$, cond.) are dominated by \cite{DS1rev18,Jamesal2026} ($R(8,22)\ge 1635$); $R(9,22)\ge 1513$, $R(9,23)\ge 1507$, and $R(9,23/24)$ ($1549/1597$, cond.) are dominated by $R(9,20)\ge 2197$ and $R(9,24)\ge 3133$ \cite{Jamesal2026} (and \cite{DS1rev18}); $R(10,26)\ge 3301$ and $R(10,29)\ge 3581$ (cond.) are dominated by Mitchell \texttt{9-26-3636-1} ($3637$), \texttt{jamesal1} \cite{Jamesal2026}, and $R(10,28)\ge 4061$ \cite{DS1rev18}; $R(12,26)\ge 3961$ and $R(12,29)\ge 4297$ (cond.) are dominated by Mitchell \texttt{11-21-4710-1} ($4711$); $R(15,25)\ge 6301$ is dominated by $R(15,15)+R(15,11)-1 \ge 6797$ \cite{DS1rev18}; and $R(18,25)\ge 7561$ is dominated by Luo Haipeng et al.\ ($R(18,18)\ge 11005$ \cite{DS1rev18}). Computational five-copy bounds on $R(5,36..52)$ are omitted due to overlap with \texttt{ste-al}, \texttt{jamesal1} \cite{Jamesal2026} (including $R(5,31)\ge 1833$ and $R(5,36..50)$), and W.~Mitchell \cite{Mitchell2026b}.
 \end{remark}
 
-\begin{thebibliography}{6}
-\bibitem{AM2024} V.~Angeltveit and B.~D.~McKay, \emph{$R(5, 5) \le 46$}, arXiv:2409.15709v2 (2025).
-\bibitem{Dauth2026} L.~Dauth, \emph{Neighbourhood counting and new bounds for small three-colour Ramsey numbers}, preprint (October 2026).
+\begin{thebibliography}{11}
+\bibitem{Beisel2026a} C.~J.~Beisel, \emph{New lower bounds for multicolor Ramsey numbers from copy constructions, structured search and crossover}, preprint on \texttt{ramseygraphs.org} (November~29, 2026).
+\bibitem{Beisel2026b} C.~J.~Beisel, \emph{Which $n$-copy constructions are possible?}, preprint on \texttt{ramseygraphs.org} (December~19, 2026).
 \bibitem{Exoo2013} G.~Exoo, \emph{On some small classical Ramsey numbers}, Electron.\ J.\ Combin.\ \textbf{20}(1) (2013), \#P68.
-\bibitem{DS1rev18} S.~P.~Radziszowski, \emph{Small Ramsey numbers}, Electron.\ J.\ Combin.\ DS1 Rev.~18 (2026).
+\bibitem{Jamesal2026} \texttt{jamesal1}, \emph{\texttt{ramsey\_records} v1.1.0} (\texttt{README.md}, \texttt{proofs/ORDERED.md}, \texttt{proofs/Hept4.lean}), GitHub release (December~23, 2026, 07:03:57~UTC).
+\bibitem{Jang2026} B.~Jang, \emph{General gluing constructions for Ramsey numbers}, Zenodo, DOI: \texttt{10.5281/zenodo.24128875} (2026), and \texttt{ramseygraphs.org} submission \texttt{7-17-735-1} (November~30, 2026).
+\bibitem{Kuznetsov2016} E.~Kuznetsov, \emph{Lower bounds for classical Ramsey numbers}, \texttt{ramseygraphs.org} archive (2016).
+\bibitem{Mitchell2026a} W.~Mitchell, \emph{A Lower Bound $R(4, 4, 5) \ge 161$, and Lean~4 Proofs of Copy Constructions for Multicolor Ramsey Numbers}, preprint on \texttt{ramseygraphs.org} (v1.1, December~22, 2026).
+\bibitem{Mitchell2026b} W.~Mitchell, \emph{Ordered six-label copy-lift submissions \texttt{5-14-276-1} through \texttt{5-23-660-1}}, \texttt{ramseygraphs.org/new} (December~23, 2026, 14:38--16:31~UTC, unchecked).
+\bibitem{DS1rev18} S.~P.~Radziszowski, \emph{Small Ramsey numbers}, Electron.\ J.\ Combin.\ DS1 Rev.~18 (April 2026).
+\bibitem{XXER2004} X.~Xu, Z.~Xie, G.~Exoo, and S.~P.~Radziszowski, \emph{Constructive lower bounds on classical multicolor Ramsey numbers}, Electron.\ J.\ Combin.\ \textbf{11}(1) (2004), \#R35.
 \end{thebibliography}
 
 \end{document}

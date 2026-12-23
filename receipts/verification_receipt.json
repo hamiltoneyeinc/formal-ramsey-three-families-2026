@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "timestamp_utc": "2026-12-23T16:14:04+00:00",
+  "timestamp_utc": "2026-12-23T19:35:00+00:00",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
   "standard_axioms_only": [
     "propext",
@@ -24,12 +24,14 @@
     "explicit_c4_g6_witnesses": 9,
     "c4_b21_dual_cake_lpr_encodings": 2,
     "c4_b21_leaves_per_encoding": 15,
-    "part3_unconditional_world_records": 11,
+    "c4_b21_regenerated_cnfs_verified": 37,
+    "part3_new_numerical_world_records": 0,
+    "part3_unconditional_selected_formalizations": 11,
     "part3_unconditional_beyond_rg_table": 10,
-    "part3_conditional_world_records": 3,
+    "part3_conditional_selected_reductions": 3,
     "part3_conditional_beyond_rg_table": 3,
     "part3_disclosed_tied_or_dominated": 20,
-    "part2_c99_2block_unsat_classes": 13,
+    "part2_c99_2block_unsat_configs": 13,
     "part2_c99_2block_targets": 6
   },
   "leaps_head_sha_checked": "22e9f80d262db710717d876bfe548e08340c7a94",
@@ -37,16 +39,17 @@
   "lakefile_sha256": "feae56ca61a0874ebee999b4e4eeb287f9a6b22f552d527d0aa8c1eb03895e81",
   "receipt_sha256s": {
     "receipts/witness_manifest.json": "ce4616a5923a35d96759d1124fd87b29a501d865c76b6be9d31181b043acd6c3",
-    "receipts/c4_b21_enc1_unsat_receipt.json": "fad111a5f69dc9fa79f37751491d91d282fa45d6e70efe0bae24699be55c41bb",
-    "receipts/c4_b21_enc2_dual_receipt.json": "0d35b3dc9ca145dee0375ecea108434ffb7c398a8ed206fe561a9118648d23d1",
+    "receipts/c4_b21_enc1_unsat_receipt.json": "1efce68df0acab0256138bb567b40c4f23128a7e44f469b529e478843c8ce4fc",
+    "receipts/c4_b21_enc2_dual_receipt.json": "1f3a2124c38b770d1be3d34691092631e9417aa1966e983a3b9d62aa28aba1b4",
     "receipts/exact_2block_nonexistence_receipt.json": "bb6b0c26f8f3926c4138346d1b6b2417c6f97beba7f3d62d622a579ccd3a04a9",
-    "scripts/exact_2block_enum.c": "cfd52fab80cba143aadad052ae0b3937695c9d483b140cca1aea9659f1287a64"
+    "scripts/exact_2block_enum.c": "cfd52fab80cba143aadad052ae0b3937695c9d483b140cca1aea9659f1287a64",
+    "scripts/c4_b21_cnf_generators.py": "4149f49065a16e227befadeb77bf1f3c2d842b37d246cfe5d791b956f76371bc"
   },
   "pdf_pages": {
-    "unified_compendium": 8,
-    "part1": 3,
-    "part2": 3,
-    "part3": 3
+    "unified_compendium": 9,
+    "part1": 4,
+    "part2": 4,
+    "part3": 4
   },
   "live_master_and_new_checks": [
     {
@@ -774,5 +777,6 @@
       "bytes": 18937,
       "sha256": "276efdf10a977924d34cff692d161d7cea42e6a7e8c7d1ea31f1b0cb82790421"
     }
-  ]
+  ],
+  "version": "1.1.0"
 }
