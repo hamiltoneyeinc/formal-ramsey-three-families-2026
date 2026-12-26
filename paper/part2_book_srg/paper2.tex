@@ -21,20 +21,20 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \title{Paper II: Off-Diagonal Book Ramsey Theory:\\All-Gap Density-One Regular Exclusions, SRG Parameter Rigidity,\\and Odd Gap-Six Spectral Obstructions}
-\author{Christopher Hamilton\thanks{ORCID: 0009-0007-5367-8615. Independent researcher, Plant City, Florida, USA.}}
-\date{December 23, 2026 (v1.1.0)}
+\author{Christopher Hamilton\thanks{ORCID: 0009-0007-5367-8615. Independent researcher, Plant City, Florida, USA. Version~\texttt{v1.2.0}: DOI~\texttt{10.5281/zenodo.25657401} (Concept DOI~\texttt{10.5281/zenodo.25574629}).}}
+\date{December 23, 2026 (v1.2.0, revised December 26, 2026)}
 
 \begin{document}
 \sloppy
 \maketitle
 
 \begin{abstract}
-Part~II of our three-paper formal Ramsey series establishes general regularity rigidity, strongly regular graph (SRG) parameter rigidity, and odd gap-six spectral obstructions for off-diagonal book Ramsey numbers $R(B_m, B_{m+d})$, verified across sixteen zero-\texttt{sorry} Lean~4.33.1 modules (\texttt{leanchecker} exit~$0$, standard axioms only). We prove that for every fixed gap $d \ge 1$, regular $(B_m, B_{m+d})$-free graphs on $4m+2d+1$ vertices are unconditionally excluded on a set of orders~$m$ of natural density~$1$; independently re-formalize the gap-$3$ non-square upper bound and forced regularity theorem of Kazuya~H (\texttt{NeoKazuya}, \texttt{leaps-in-bounds} PR~\#203, December~2, 2026) within our Goodman-variance framework alongside the symplectic exact family; prove unique gap-$4$ regularity ($m = 66$), complete gap-$5$ regular exclusions for $m \not\equiv 1 \pmod 4$, and restricted gap-$5$ square degree-loss windows ($m \in \{20, 31, 44\}$); prove Fermat-prime and prime-pair SRG parameter rigidity; establish degree bounds for $B(3, 14)@32$ ($R(B_3, B_{14}) \le 32$ remains open) and degree bounds for $B(2, n)$ (sharp for odd $n \ge 3$); and prove thirteen new odd gap-$6$ theorems in \texttt{OddGap6Exact41And49.lean} unconditionally eliminating the entire $h = 3$ case at $N = 41$ ($B(7, 13)$) via a bordered-matrix spectral signature envelope and forcing directed red deficit $76 \le D_R \le 136$, $D_R \equiv 4 \pmod 6$ at $N = 49, h = 3$ ($B(9, 15)$; both full upper bounds remain open). Complementing the Lean corpus, an archived C99 enumerator rules out $2$-block cyclic, dihedral, and $1+2$-block circulant witnesses across $13$ tested symmetry configurations spanning $6$ open book targets; we explicitly credit \texttt{tre1d} (December~3, 2026) for $R(B_4, B_9) = 27$, which is excluded from novelty claims.
+Part~II of our three-paper formal Ramsey series establishes general regularity rigidity, strongly regular graph (SRG) parameter rigidity, and odd gap-six spectral obstructions for off-diagonal book Ramsey numbers $R(B_m, B_{m+d})$, verified across sixteen zero-\texttt{sorry} Lean~4.33.1 modules (\texttt{leanchecker} exit~$0$, standard axioms only). We prove that for every fixed gap $d \ge 1$, regular $(B_m, B_{m+d})$-free graphs on $4m+2d+1$ vertices are unconditionally excluded on a set of orders~$m$ of natural density~$1$; independently re-formalize the gap-$3$ non-square upper bound and forced regularity theorem of Kazuya~H (\texttt{NeoKazuya}, \texttt{leaps-in-bounds} PR~\#203, December~2, 2026) within our Goodman-variance framework alongside the symplectic exact family; prove unique gap-$4$ regularity ($m = 66$), complete gap-$5$ regular exclusions for $m \not\equiv 1 \pmod 4$, and restricted gap-$5$ square degree-loss windows ($m \in \{20, 31, 44\}$); prove Fermat-prime and prime-pair SRG parameter rigidity; establish degree bounds for $B(3, 14)@32$ ($R(B_3, B_{14}) \le 32$ remains open) and degree bounds for $B(2, n)$ (sharp for odd $n \ge 3$); and prove thirteen new odd gap-$6$ theorems in \texttt{OddGap6Exact41And49.lean} unconditionally eliminating the entire $h = 3$ case at $N = 41$ ($B(7, 13)$) via a bordered-matrix spectral signature envelope and forcing directed red deficit $76 \le D_R \le 136$, $D_R \equiv 4 \pmod 6$ at $N = 49, h = 3$ ($B(9, 15)$; both full upper bounds remain open). Complementing the Lean corpus, an archived C99 enumerator rules out $2$-block cyclic, dihedral, and $1+2$-block circulant witnesses across $13$ tested symmetry configurations spanning $6$ open book targets; we explicitly credit J.~Yong (October~20, 2026, Zenodo~\texttt{10.5281/zenodo.23510386}, unrefereed) and \texttt{tre1d} (December~3, 2026, Lean~4) for $R(B_4, B_9) = 27$, which is excluded from novelty claims.
 \end{abstract}
 
 \section{Main Theorems}
 
-Classical book Ramsey bounds of Rousseau and Sheehan \cite{RoS1}, Nikiforov and Rousseau \cite{NiRo3}, Lidick\'y et al.\ \cite{LidMPV}, Wesley \cite{We2}, Dai and Lin \cite{DaiLin2026}, Kalfus and Lidick\'y \cite{KalfusLidicky2026}, \texttt{latenights054} \cite{Latenights2026}, and \texttt{leaps-in-bounds} contributors (Kazuya~H / \texttt{NeoKazuya} \cite{Kazuya2026}, \texttt{laserbear}, \texttt{iFrav}, \texttt{himin397}, \texttt{akfldk1028}, Royle and Holt \cite{RoyleHolt2020}, and \texttt{tre1d}) motivate systematic formalization of regularity and degree-loss obstructions.
+Classical book Ramsey bounds of Rousseau and Sheehan \cite{RoS1}, Nikiforov and Rousseau \cite{NiRo3}, Lidick\'y et al.\ \cite{LidMPV}, Wesley \cite{We2}, Dai and Lin \cite{DaiLin2026}, Kalfus and Lidick\'y \cite{KalfusLidicky2026}, \texttt{latenights054} \cite{Latenights2026}, J.~Yong \cite{Yong2026}, and \texttt{leaps-in-bounds} contributors (Kazuya~H / \texttt{NeoKazuya} \cite{Kazuya2026}, \texttt{laserbear}, \texttt{iFrav}, \texttt{himin397}, \texttt{akfldk1028}, Royle and Holt \cite{RoyleHolt2020}, and \texttt{tre1d}) motivate systematic formalization of regularity and degree-loss obstructions.
 
 \begin{theorem}[All-Gap Density-One Regularity and Gap-3/4/5 Rigidity]
 The Lean modules \texttt{AllGapBookRegular}, \texttt{Gap3UnconditionalAndSymplecticExact}, \texttt{Gap5RegularCompleteMod4}, and \texttt{Gap5SquaresAndUniform} prove:
@@ -59,7 +59,7 @@ In \texttt{OddGap6Closures} and \texttt{OddGap6Exact41And49}, every putative $(B
 \item At $N = 41$ ($B(7, 13)$), the entire $h = -T(19) = 3$ case is unconditionally excluded (\texttt{forty\_one\_three\_exclusion}), because the bordered adjacency signature would lie strictly between consecutive even integers $20$ and $22$. Consequently $h \in \{5, 7, 9, 11\}$, and $h = 5$ forces all offsets into $\{-1, 0\}$.
 \item At $N = 49$ ($B(9, 15)$), $h = -T(23) \in \{3, 5, 7, 9, 11, 13\}$, $h = 5$ forces offsets into $\{-1, 0\}$, and $h = 3$ excludes isolated low vertices while forcing the directed red deficit $D_R = \sum_{i,j} A_{ij} E_{ij}$ (denoted $R$ in \texttt{forty\_nine\_three\_red}) to satisfy $76 \le D_R \le 136$, $D_R \equiv 4 \pmod 6$, and $1{,}194{,}000 \le 8{,}000 D_R + 1{,}982 \operatorname{tr}(K^2)$.
 \end{enumerate}
-Both unconditional bounds $R(B_7, B_{13}) \le 41$ and $R(B_9, B_{15}) \le 49$ remain open.
+Both unconditional bounds $R(B_7, B_{13}) \le 41$ and $R(B_9, B_{15}) \le 49$ remain open (Figure~\ref{fig:p2}).
 \end{theorem}
 
 \begin{theorem}[Local Structure for $B(3, 14)$ and $B(2, n)$, and Pure-Kernel Checker]
@@ -74,13 +74,14 @@ Outside the Lean~4 corpus, the archived C99 enumerator \texttt{scripts/exact\_2b
 \centering
 \includegraphics[width=\textwidth]{../figures/fig2_book_srg_oddgap6.pdf}
 \caption{Odd gap-$6$ loss elimination at $N \in \{41, 49\}$ ($D_R = \sum_{i,j} A_{ij} E_{ij}$ is the directed red deficit; both full upper bounds $R(B_7, B_{13}) \le 41$ and $R(B_9, B_{15}) \le 49$ remain open) and remaining candidate gap-$5$ square degree-loss values at $m \in \{20, 31, 44\}$.}
+\label{fig:p2}
 \end{figure}
 
 \begin{remark}[Prior-art attribution for $B(4, 9)$ and gap-$3$ bounds]
-The exact closure $R(B_4, B_9) = 27$ was proved and merged on \texttt{leaps-in-bounds} by \texttt{tre1d} on December~3, 2026 (\texttt{LeapsInBounds.Proofs.BookRamsey49.book\_ramsey\_4\_9\_upper}); it is strictly excluded from our novelty claims and archive. The gap-$3$ non-square upper bound $R(B_m, B_{m+3}) \le 4m+7$ and forced regularity theorem were previously proved in Lean~4 by Kazuya~H (\texttt{NeoKazuya}, \texttt{leaps-in-bounds} PR~\#203, December~2, 2026) \cite{Kazuya2026} and are re-formalized here independently within our Goodman-variance framework.
+For $R(B_4, B_9) = 27$, the earliest located public claim is J.~Yong's unrefereed SAT/LRAT archive \cite{Yong2026} (Zenodo~\texttt{10.5281/zenodo.23510386}, October~20, 2026, not independently checked by us), followed by the independent Lean~4 proof merged on \texttt{leaps-in-bounds} by \texttt{tre1d} on December~3, 2026 (\texttt{LeapsInBounds.Proofs.BookRamsey49.book\_ramsey\_4\_9\_upper}); $B(4, 9)$ is strictly excluded from our novelty claims and archive. The gap-$3$ non-square upper bound $R(B_m, B_{m+3}) \le 4m+7$ and forced regularity theorem were previously proved in Lean~4 by Kazuya~H (\texttt{NeoKazuya}, \texttt{leaps-in-bounds} PR~\#203, December~2, 2026) \cite{Kazuya2026} and are re-formalized here independently within our Goodman-variance framework. All Lean modules remain byte-identical to \texttt{v1.0.0} and \texttt{v1.1.0}.
 \end{remark}
 
-\begin{thebibliography}{11}
+\begin{thebibliography}{12}
 \bibitem{DaiLin2026} Y.~Dai and Q.~Lin, \emph{Book Ramsey numbers at gap two}, arXiv:2606.07214 (2026).
 \bibitem{KalfusLidicky2026} V.~Kalfus and B.~Lidick\'y, \emph{Book Ramsey numbers via codegree rigidity}, arXiv:2606.05629 (2026).
 \bibitem{Kazuya2026} Kazuya~H (\texttt{NeoKazuya}), \emph{Book Ramsey upper bounds at gaps three and four (\texttt{BookRamseyGap34.lean})}, \texttt{daniel-munro/leaps-in-bounds} PR~\#203 (merged December~2, 2026).
@@ -90,6 +91,7 @@ The exact closure $R(B_4, B_9) = 27$ was proved and merged on \texttt{leaps-in-b
 \bibitem{RoS1} C.~C.~Rousseau and J.~Sheehan, \emph{On Ramsey numbers for books}, J.\ Graph Theory \textbf{2} (1978), 77--87.
 \bibitem{RoyleHolt2020} G.~Royle and D.~Holt, \emph{Vertex-transitive graphs on fewer than 48 vertices}, Zenodo dataset, DOI: \texttt{10.5281/zenodo.4010122} (2020).
 \bibitem{We2} W.~J.~Wesley, \emph{Lower bounds for book Ramsey numbers}, Discrete Mathematics \textbf{349} (2026), 114913.
+\bibitem{Yong2026} J.~Yong, \emph{SAT/LRAT archive claiming $R(B_4, B_7) = 22$ and $R(B_4, B_9) = 27$}, Zenodo deposit, DOI: \texttt{10.5281/zenodo.23510386} (unrefereed, October~20, 2026).
 \end{thebibliography}
 
 \end{document}

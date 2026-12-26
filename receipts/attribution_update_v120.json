@@ -1,0 +1,38 @@
+{
+  "schema": "attribution-update-receipt/v1",
+  "version": "1.2.0",
+  "date": "2026-12-26",
+  "zenodo_version_doi": "10.5281/zenodo.25657401",
+  "zenodo_concept_doi": "10.5281/zenodo.25574629",
+  "supersedes_versions": [
+    "1.0.0 (10.5281/zenodo.25574630)",
+    "1.1.0 (10.5281/zenodo.25579345)"
+  ],
+  "frozen_legacy_receipt": "receipts/verification_receipt.json",
+  "frozen_proofs_byte_identical": true,
+  "pdf_pages": {
+    "main": 11,
+    "part1": 5,
+    "part2": 4,
+    "part3": 4
+  },
+  "primary_prior_art_cited": "L. Boza, On Quadrilateral-Book Ramsey Numbers, Zenodo 10.5281/zenodo.22086492 (2026-08-24)",
+  "newly_published_preexisting_lean_records": {
+    "source_files": [
+      "lean/C4OddBooks.lean",
+      "lean/C4MersenneAndExact41.lean",
+      "lean/C4BookOffset2And4Infinite.lean"
+    ],
+    "sub1_infinite_odd_family": "r_c4_book_sub1_le (odd q >= 9; specializations w/ external lower bounds: B_71=90, B_109=132, B_155=182)",
+    "sub0_uncovered_odd_gap_9_to_189": [
+      "r_c4_b72_eq_91",
+      "r_c4_b110_eq_133",
+      "r_c4_b156_eq_183",
+      "r_c4_book_all_prime_powers_sub0_exact (41 non-Mersenne odd prime powers 17<=q<=181 + q in {31,127})",
+      "r_c4_b210_eq_241",
+      "r_c4_b3906_eq_4033"
+    ],
+    "even_t4_uncovered_complement": "r_c4_book_even_t4_band_le (infinite relative-density-zero complement beyond Alcantara Thm 2 + Boza Cor 3.2)"
+  },
+  "notes": "Supersedes historical version/page metadata in frozen receipts/verification_receipt.json while keeping all 79 Lean source files, 9 witnesses, verifiers, CNF generators, C99 enumerator, and legacy receipts byte-identical to v1.1.0."
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate publication-grade vector PDF figures and metadata-stripped PNG proof card (v1.1.0)."""
+"""Generate publication-grade vector PDF figures and metadata-stripped PNG proof card (v1.2.0)."""
 from __future__ import annotations
 
 import io
@@ -17,68 +17,51 @@ from PIL import Image
 
 def setup_style() -> None:
     plt.rcParams.update({
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Liberation Sans", "DejaVu Sans", "Arial", "Helvetica"],
-        "font.size": 8.6,
-        "axes.titlesize": 9.2,
-        "axes.labelsize": 8.5,
-        "xtick.labelsize": 7.8,
-        "ytick.labelsize": 7.8,
-        "legend.fontsize": 6.8,
-        "axes.edgecolor": "#000000",
-        "axes.linewidth": 0.75,
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
-        "text.color": "#000000",
-        "axes.labelcolor": "#000000",
-        "xtick.color": "#000000",
-        "ytick.color": "#000000",
+        "font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "DejaVu Sans", "Arial", "Helvetica"],
+        "font.size": 8.6, "axes.titlesize": 9.2, "axes.labelsize": 8.5, "xtick.labelsize": 7.8, "ytick.labelsize": 7.8,
+        "legend.fontsize": 6.6, "axes.edgecolor": "#000000", "axes.linewidth": 0.75, "pdf.fonttype": 42, "ps.fonttype": 42,
+        "text.color": "#000000", "axes.labelcolor": "#000000", "xtick.color": "#000000", "ytick.color": "#000000",
     })
 
 
 def build_fig1_c4_book(out_pdf: Path) -> None:
     setup_style()
-    fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(7.0, 3.1), gridspec_kw={"width_ratios": [1.22, 1.0]}
-    )
-
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.05, 3.15), gridspec_kw={"width_ratios": [1.26, 1.0]})
     n_grid = np.linspace(18, 220, 400)
     univ_ub = [4 + math.isqrt(4 * int(v) + 5) for v in n_grid]
-    ax1.plot(n_grid, univ_ub, color="#7a7a7a", linestyle="--", linewidth=1.0,
-             label="Universal bound: n + 4 + floor(sqrt(4n+5))", zorder=2)
+    ax1.plot(n_grid, univ_ub, color="#7a7a7a", linestyle="--", linewidth=1.0, label="Excess upper curve: 4 + floor(sqrt(4n+5))", zorder=2)
 
-    ex_n = [21, 41, 66, 68, 104, 106, 148, 150, 152, 210]
-    ex_r = [32, 56, 85, 87, 127, 129, 175, 177, 179, 241]
-    ex_exc = [r - n for n, r in zip(ex_n, ex_r)]
-    ax1.scatter(ex_n, ex_exc, s=36, marker="o", facecolors="#1b76d2", edgecolors="#000000",
-                linewidths=0.65, zorder=5, label="Exact values formalized / proved (Lean / LRAT)")
+    ex_n, ex_r = [21, 41, 66, 68, 104, 106, 148, 150, 152], [32, 56, 85, 87, 127, 129, 175, 177, 179]
+    ax1.scatter(ex_n, [r - n for n, r in zip(ex_n, ex_r)], s=30, marker="o", facecolors="#1b76d2", edgecolors="#000000", linewidths=0.6, zorder=4, label="Confirmed / formalized exact (Boza / LiLP / Lean)")
 
-    lb_n = [35, 36, 37, 44, 45, 46]
-    lb_r = [48, 49, 51, 59, 60, 61]
-    lb_exc = [r - n for n, r in zip(lb_n, lb_r)]
-    ax1.scatter(lb_n, lb_exc, s=32, marker="^", facecolors="#0d6e5b", edgecolors="#000000",
-                linewidths=0.6, zorder=4, label="New lower bounds (Lean + dual Python)")
+    new_n, new_r = [72, 110, 156, 210], [91, 133, 183, 241]
+    ax1.scatter(new_n, [r - n for n, r in zip(new_n, new_r)], s=44, marker="D", facecolors="#0d6e5b", edgecolors="#000000", linewidths=0.75, zorder=6, label="New exact closures (C4OddBooks / Mersenne)")
+
+    lb_n, lb_r = [35, 36, 37, 44, 45, 46], [48, 49, 51, 59, 60, 61]
+    ax1.scatter(lb_n, [r - n for n, r in zip(lb_n, lb_r)], s=26, marker="^", facecolors="#dc8969", edgecolors="#000000", linewidths=0.55, zorder=4, label="Verified lower-bound witnesses (4 tie, 2 weaker)")
 
     annots = [
-        (21, 11, "B21=32", (7, -2)),
-        (41, 15, "B41=56", (6, -9)),
-        (66, 19, "B66=85, B68=87", (-6, -15)),
-        (104, 23, "B104=127, B106=129", (-4, -14)),
-        (148, 27, "B148,150,152", (-14, -15)),
-        (210, 31, "B210=241", (-36, -16)),
+        (21, 11, "B21=32*", (7, -2)),
+        (41, 15, "B41=56*", (6, -9)),
+        (72, 19, "B72=91", (5, -10)),
+        (110, 23, "B110=133", (5, -10)),
+        (156, 27, "B156=183", (5, -10)),
+        (210, 31, "B210=241", (-38, -16)),
     ]
     for xn, yn, txt, ofs in annots:
-        ax1.annotate(txt, (xn, yn), xytext=ofs, textcoords="offset points", fontsize=6.5, color="#102542")
+        col = "#0d6e5b" if not txt.endswith("*") else "#102542"
+        fw = "bold" if not txt.endswith("*") else "normal"
+        ax1.annotate(txt, (xn, yn), xytext=ofs, textcoords="offset points", fontsize=6.4, color=col, fontweight=fw)
 
     ax1.set_xlim(12, 224)
-    ax1.set_ylim(8.2, 36.2)
+    ax1.set_ylim(8.2, 37.5)
     ax1.set_xlabel("Book pages n")
     ax1.set_ylabel("Excess R(C4, Bn) - n")
-    ax1.set_title("(a) C4-Book Exact Closures & Polarity Family")
+    ax1.set_title("(a) C4-Book Exact Closures & Witnesses")
     ax1.grid(axis="y", linestyle="--", linewidth=0.45, color="#cccccc")
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.legend(loc="upper left", frameon=True, facecolor="#ffffff", edgecolor="#000000", framealpha=0.95, fontsize=6.3)
+    ax1.legend(loc="upper left", frameon=True, facecolor="#ffffff", edgecolor="#000000", framealpha=0.95, fontsize=5.8)
 
     leaves = [
         "P3_iso_m2_L4*", "P3_e12_m1_L2", "P3_iso_m2_L2",
@@ -100,11 +83,11 @@ def build_fig1_c4_book(out_pdf: Path) -> None:
     ax2.invert_yaxis()
     ax2.set_xlim(0, 235)
     ax2.set_xlabel("cake_lpr verification time (s)")
-    ax2.set_title("(b) Two CNF Encodings for R(C4, B21) = 32")
+    ax2.set_title("(b) Dual Encodings Confirming B21 = 32")
     ax2.grid(axis="x", linestyle="--", linewidth=0.45, color="#cccccc")
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
-    ax2.legend(loc="lower right", frameon=True, facecolor="#ffffff", edgecolor="#000000", framealpha=0.95, fontsize=6.2)
+    ax2.legend(loc="lower right", frameon=True, facecolor="#ffffff", edgecolor="#000000", framealpha=0.95, fontsize=6.1)
 
     fig.tight_layout(pad=0.75, w_pad=1.2)
     fig.savefig(out_pdf, format="pdf", bbox_inches="tight")
@@ -194,7 +177,6 @@ def build_fig3_classical_lifts(out_pdf: Path) -> None:
         1, 2, figsize=(7.0, 3.15), gridspec_kw={"width_ratios": [1.32, 1.0]}
     )
 
-    # Panel (a): Complete reconciliation of all 47 Part III Lean 4.33.1 theorem conjuncts (33 uncond. + 14 cond.)
     cats = [
         "Selected\nformalizations",
         "Beyond-table\nBeisel lifts",
@@ -228,12 +210,11 @@ def build_fig3_classical_lifts(out_pdf: Path) -> None:
     ax1.legend(loc="upper left", frameon=True, facecolor="#ffffff", edgecolor="#000000", fontsize=6.1)
     ax1.text(
         0.02, 0.69,
-        "0 new numerical records claimed;\nfirst Lean 4 proofs (to our knowledge)\nfor 6 tied bounds (Dec 23, 2026)",
+        "0 new numerical records claimed;\n6 selected first-formal candidates\nin pure-kernel Lean 4 (Dec 23, 2026)",
         transform=ax1.transAxes, fontsize=5.6, color="#222222",
         bbox=dict(boxstyle="square,pad=0.35", facecolor="#f7f9fc", edgecolor="#888888", linewidth=0.6),
     )
 
-    # Panel (b): Lean 4.33.1 pure-kernel corpus breakdown across the 3-paper series (45 modules, 70 files)
     parts = ["Part I\nC4-Book", "Part II\nBook & SRG", "Part III\nCopy Lifts"]
     mod_counts = [17, 16, 12]
     file_counts = [17, 16, 37]
@@ -261,7 +242,7 @@ def build_fig3_classical_lifts(out_pdf: Path) -> None:
 
 
 def build_visual_proof_card(out_png: Path) -> None:
-    """Create 1200x675 proof card PNG stripped of ALL PNG metadata chunks (v1.1.0)."""
+    """Create 1200x675 proof card PNG stripped of ALL PNG metadata chunks (v1.2.0)."""
     setup_style()
     fig = plt.figure(figsize=(12.0, 6.75), dpi=100, facecolor="#ffffff")
     ax = fig.add_axes([0, 0, 1, 1], facecolor="#ffffff")
@@ -272,13 +253,13 @@ def build_visual_proof_card(out_png: Path) -> None:
     ax.add_patch(mpatches.Rectangle((0, 560), 1200, 115, facecolor="#102542", edgecolor="none"))
     ax.text(42, 624, "Formal Ramsey Theory Across Three Families: C4-Books, Books, and Copy Lifts",
             color="#ffffff", fontsize=20.5, fontweight="bold", va="center")
-    ax.text(42, 584, "45 Pure-Kernel Lean 4.33.1 Modules  |  Two-Encoding LRAT R(C4, B21) = 32  |  FRS 1978 Problem 1 & Copy-Lift Formalizations (v1.1.0)",
-            color="#d9e4f5", fontsize=11.8, va="center")
+    ax.text(42, 584, "45 Pure-Kernel Lean 4.33.1 Modules  |  New Odd sub0/sub1 C4-Book Families  |  Full Boza & Prior-Art Reconciliation (v1.2.0)",
+            color="#d9e4f5", fontsize=11.4, va="center")
 
     cards = [
-        ("45", "Lean 4.33.1 Modules", "70 files, 0 sorry, leanchecker rc=0", "#1b76d2"),
-        ("R=32", "Exact R(C4, B21)", "Lean tree + 2-enc. cake_lpr (37 CNFs)", "#483e8c"),
-        ("d = 1", "Density-One Theorems", "FRS7 C4-Book & All-Gap Book regular", "#0d6e5b"),
+        ("45", "Lean 4.33.1 Modules", "79 Lean files, rc=0, 0 sorry", "#1b76d2"),
+        ("sub1", "New Odd Infinite Family", "Odd q>=9: B71=90, B109=132, B155=182", "#0d6e5b"),
+        ("9..189", "Uncovered Odd sub0 Gap", "B72=91, B110=133, B156=183 + B210=241", "#483e8c"),
         ("47", "Copy-Lift Lean Bounds", "33 uncond. + 14 cond. (0 new records)", "#b85c38"),
     ]
     for idx, (num, title, sub, col) in enumerate(cards):
@@ -286,20 +267,21 @@ def build_visual_proof_card(out_png: Path) -> None:
         ax.add_patch(mpatches.FancyBboxPatch((x0, 404), 265, 132, boxstyle="square,pad=0",
                                              facecolor="#f7f9fc", edgecolor="#000000", linewidth=1.1))
         ax.add_patch(mpatches.Rectangle((x0, 529), 265, 7, facecolor=col, edgecolor="none"))
-        ax.text(x0 + 16, 488, num, color=col, fontsize=30, fontweight="bold", va="center")
-        ax.text(x0 + 16, 446, title, color="#000000", fontsize=11.5, fontweight="bold", va="center")
-        ax.text(x0 + 16, 420, sub, color="#333333", fontsize=8.9, va="center")
+        ax.text(x0 + 16, 488, num, color=col, fontsize=27, fontweight="bold", va="center")
+        ax.text(x0 + 16, 446, title, color="#000000", fontsize=11.2, fontweight="bold", va="center")
+        ax.text(x0 + 16, 420, sub, color="#333333", fontsize=8.3, va="center")
 
     boxes = [
         ("Part I: C4 vs Books (17 Modules)", [
-            "- Disproves FRS 1978 q^2+q+4 for open",
-            "  prime powers q>=7, q!=11 (q=4,5 prior).",
-            "- q=11: counts c=5,7 excluded -> Lift45",
-            "  (45 triangles or 5 triangles + 20 hex.).",
-            "- Formalized Li-Lin-Peng + new composite",
-            "  Mersenne B210=241, B3906=4033, B64770.",
-            "- Exact R(C4,B21)=32 (2-enc. cake_lpr) &",
-            "  R(C4,B41)=56 + 6 new lower witnesses.",
+            "- NEW C4OddBooks sub1 (odd q>=9): B71=90,",
+            "  B109=132, B155=182 (w/ ZhaCC3 + Boza).",
+            "- NEW C4OddBooks sub0 (odd 9<=q<=189):",
+            "  B72=91, B110=133, B156=183 + 41 prime pow.",
+            "- NEW Mersenne q in {15,31,63,127}:",
+            "  B210=241, B3906=4033 (Furedi gap).",
+            "- NEW infinite uncovered EvenT4 complement.",
+            "- Confirms Boza B21=32, B41=56 (4 tie/2 weaker);",
+            "  credits Boza, Furedi, Firke, Chen-Zhong.",
         ], "#1b76d2"),
         ("Part II: Books & SRG (16 Modules)", [
             "- All-gap density-1 regular exclusion.",
@@ -310,29 +292,31 @@ def build_visual_proof_card(out_png: Path) -> None:
             "- Odd Gap-6: h=3 excluded at N=41; N=49",
             "  h=3 forces 76<=D_R<=136, D_R=4 mod 6.",
             "- B(3,14) caps (open) + 13 C99 configs.",
+            "- Credits Yong (Oct 20) & tre1d on B(4,9).",
         ], "#0d6e5b"),
         ("Part III: Copy-Lift Formalizations (12 Mod.)", [
             "- Formalizes Beisel 6-copy & jamesal1 lift.",
-            "- New odd-s 5-copy & hitting-set deletion",
+            "- Odd-s 5-copy & hitting-set deletion",
             "  (pentagon 6N-2|D|, anti-heptagon 5N-|H|).",
-            "- First Lean 4 proofs (to our knowledge):",
+            "- 6 selected first-formal candidates (Dec 23):",
             "  R(3,3,14)>=277 (Beisel), R(7,17)>=736 (Jang),",
             "  R(5,14)>=277, R(5,15)>=313, R(5,23)>=661",
             "  (jamesal1 lift/Mitchell), R(5,19)>=469.",
             "- 0 new numerical records claimed; 47 total.",
+            "- All 79 Lean files byte-identical to v1.0.0.",
         ], "#b85c38"),
     ]
     for idx, (hdr, lines, col) in enumerate(boxes):
         x0 = 42 + idx * 380
-        ax.add_patch(mpatches.Rectangle((x0, 74), 358, 308, facecolor="#ffffff", edgecolor="#000000", linewidth=1.0))
-        ax.add_patch(mpatches.Rectangle((x0, 375), 358, 7, facecolor=col, edgecolor="none"))
-        ax.text(x0 + 14, 351, hdr, color="#102542", fontsize=11.3, fontweight="bold", va="center")
-        step = 30.5
+        ax.add_patch(mpatches.Rectangle((x0, 70), 358, 314, facecolor="#ffffff", edgecolor="#000000", linewidth=1.0))
+        ax.add_patch(mpatches.Rectangle((x0, 377), 358, 7, facecolor=col, edgecolor="none"))
+        ax.text(x0 + 14, 353, hdr, color="#102542", fontsize=11.0, fontweight="bold", va="center")
+        step = 28.0
         for k, ln in enumerate(lines):
-            ax.text(x0 + 14, 318 - k * step, ln, color="#000000", fontsize=8.8, va="center")
+            ax.text(x0 + 14, 323 - k * step, ln, color="#000000", fontsize=8.4, va="center")
 
     ax.add_patch(mpatches.Rectangle((0, 0), 1200, 52, facecolor="#f0f4f8", edgecolor="none"))
-    ax.text(42, 26, "Christopher Hamilton (ORCID: 0009-0007-5367-8615)  |  Three-Paper Pure-Math Series & Verification Archive (v1.1.0)  |  2026-12-23",
+    ax.text(42, 26, "Christopher Hamilton (ORCID: 0009-0007-5367-8615)  |  DOI: 10.5281/zenodo.25657401 (v1.2.0)  |  2026-12-26",
             color="#102542", fontsize=10.0, va="center")
 
     buf = io.BytesIO()
@@ -354,7 +338,7 @@ def main() -> int:
         card_out = Path(sys.argv[2])
         card_out.parent.mkdir(parents=True, exist_ok=True)
         build_visual_proof_card(card_out)
-    print("FIGURES_AND_CARD_V110_BUILT_OK")
+    print("FIGURES_AND_CARD_V120_BUILT_OK")
     return 0
 
 

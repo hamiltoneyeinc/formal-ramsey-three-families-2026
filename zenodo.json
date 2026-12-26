@@ -1,9 +1,9 @@
 {
   "title": "Formal Ramsey Theory Across Three Families: Quadrilateral-Book Exact Closures, Off-Diagonal Book Rigidity, and Copy-Lift Lower Bounds",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-23",
+  "publication_date": "2026-12-26",
   "creators": [
     {
       "name": "Hamilton, Christopher",
@@ -11,20 +11,35 @@
       "orcid": "0009-0007-5367-8615"
     }
   ],
-  "description": "Version 1.1.0 of a three-part pure-mathematics preprint series (unified compendium plus standalone Parts I, II, and III), forty-five zero-sorry Lean 4.33.1 modules (seventy series source files plus nine shared upstream base files; leanchecker exit 0, standard axioms propext, Classical.choice, and Quot.sound only), nine dual-verified graph6 witnesses, two distinct CaDiCaL + cake_lpr LRAT refutation receipts with deterministic CNF generators reproducing all 37 DIMACS CNFs byte-for-byte, and standalone verification scripts. Part I (17 modules) resolves Problem 1 of Faudree, Rousseau, and Sheehan (1978) in the negative for every remaining open prime power q >= 7 except q = 11 (R(C_4, B_{q^2-q+1}) <= q^2+q+3; q = 4 settled by Tse, q = 5 first established in companion preprint DOI 10.5281/zenodo.25536723; natural density 1 across all integers q); reduces the sole remaining prime-power exception q = 11 (R(C_4, B_111) <= 135, open) by excluding defect-cycle counts c = 5 and c = 7 and all 27-cycles and proving an exact equivalence with a 45-triple lift (Lift45) covering 45 triangles or 5 triangles plus 20 hexagons; formalizes in pure-kernel Lean 4 the prime-power polarity-deletion family of Li, Lin, and Peng (2023) and extends it to the even-prime-power k=1 boundary (R(C_4, B_{q^2-q-1})=q^2+q), the composite Mersenne exact family q = 2^a - 1 (B_210=241, B_3906=4033, B_64770=65281), the universal Reiman-type bound, the new exact value R(C_4, B_41) = 56, and six new lower bounds (B_35 >= 48 through B_46 >= 61); and establishes R(C_4, B_21) = 32 via a pure-kernel Lean case tree paired with two distinct CNF encodings checked with cake_lpr. Part II (16 modules) establishes all-gap density-1 regular-coloring exclusions, independently re-formalizes the gap-3 non-square upper bound and forced regularity theorem of Kazuya H (leaps-in-bounds PR #203, December 2, 2026) within our Goodman-variance framework, proves unique gap-4 regularity (m = 66), complete gap-5 regular exclusions for m != 1 (mod 4) and square degree-loss windows (m in {20, 31, 44}), Fermat-prime and prime-pair SRG parameter rigidity, degree bounds for B(3, 14) (open) and B(2, n), odd gap-6 spectral exclusions eliminating h = 3 at N = 41 and constraining N = 49, h = 3 (both full upper bounds open), and an archived C99 enumerator ruling out 13 tested symmetry configurations across 6 open book targets (crediting tre1d for R(B_4, B_9) = 27). Part III (12 modules, 37 source files) formalizes Beisel's six-copy multicolor lift (November 29, 2026, Theorem 1, t = 6) and jamesal1's ordered six-label lift (ramsey_records v1.1.0, December 23, 2026, 07:03 UTC), proves a zero-deletion odd-s 5-copy lift and ordered-pentagon (6N - 2|D|) / anti-heptagon (5N - |H|) hitting-set deletion theorems, and establishes 33 unconditional and 14 conditional Lean 4 lower-bound statements—including, to our knowledge as of December 23, 2026, the first pure-kernel Lean 4 formal proofs of R(3,3,14) >= 277 (Beisel), R(5,14) >= 277, R(5,15) >= 313, and R(5,23) >= 661 (applying jamesal1's ordered lift; matching W. Mitchell's same-day unchecked uploads), R(5,19) >= 469 (jamesal1), and R(7,17) >= 736 (B. Jang, unchecked)—while claiming zero new numerical world records in Part III and crediting all contemporaneous prior art explicitly.",
+  "description": "Version 1.2.0 (December 26, 2026) of a three-part pure-mathematics preprint series (unified compendium plus standalone Parts I, II, and III), forty-five zero-sorry Lean 4.33.1 modules (70 series files plus 9 upstream base files; leanchecker exit 0, standard axioms only), nine dual-verified graph6 witnesses, two distinct CaDiCaL + cake_lpr LRAT refutation receipts with deterministic CNF generators reproducing all 37 DIMACS CNFs byte-for-byte, and standalone verification scripts. Reconciles all Part I and Part II prior art against Luis Boza (August 24, 2026, DOI 10.5281/zenodo.22086492), Furedi (1988 ms.), Firke et al. (2013), Waddle, Yi Yu, Kawane, Jain, Alcantara, Notario, Chen and Zhong (December 23, 2026, unrefereed), and J. Yong (DOI 10.5281/zenodo.23510386), while explicitly publishing the genuine new C_4-book records already proved in lean/C4OddBooks.lean and lean/C4BookOffset2And4Infinite.lean since v1.0.0: (1) the infinite odd q >= 9 sub1 family R(C_4, B_{q^2-q-1}) <= q^2+q (r_c4_book_sub1_le; specializing with external lower bounds to B_71=90, B_109=132, B_155=182); (2) the uncovered odd sub0 gap 9 <= q <= 189 (r_c4_book_sub0_le and r_c4_book_all_prime_powers_sub0_exact), explicitly proving R(C_4, B_72)=91, R(C_4, B_110)=133, R(C_4, B_156)=183, 41 non-Mersenne odd prime powers 17 <= q <= 181, and odd Mersenne q in {15, 31, 63, 127} (B_210=241, B_3906=4033); and (3) the infinite uncovered EvenT4 upper-bound complement. Reclassifies FRS <= q^2+q+3, AllT2, even t=3, B_21=32, B_41=56, and the six finite lower-bound witnesses (B_35..37, B_44..46; 4 matching and 2 weaker than Boza), fixes the erroneous Li-Lin-Peng attribution for sub0, and cross-links the q=11 Lift45 addendum (Concept DOI 10.5281/zenodo.25642178). Part II adds J. Yong's Oct 20 unrefereed credit ahead of tre1d for R(B_4, B_9)=27; Part III reconciles all 47 formalized copy-lift bounds (33 unconditional, 14 conditional; zero new numerical records claimed). All 79 Lean source files, 9 witnesses, verifiers, and legacy receipts remain byte-identical to v1.1.0.",
   "access_right": "open",
   "license": "mit",
   "language": "eng",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25536723",
+      "identifier": "10.5281/zenodo.22086492",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25536722",
       "relation": "continues",
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "10.5281/zenodo.25504249",
+      "identifier": "10.5281/zenodo.25504248",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25642178",
+      "relation": "isContinuedBy",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/hamiltoneyeinc/formal-ramsey-three-families-2026/tree/v1.2.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
     }
   ],
   "keywords": [
@@ -37,5 +52,5 @@
     "formal verification",
     "LRAT"
   ],
-  "notes": "Version 1.1.0 corrects the baseline and attribution of R(3,3,14) >= 277 to C. J. Beisel (November 29, 2026), withdraws all 14 Part III numerical world-record claims in favor of formal verification and deletion-surgery contributions after reconciling jamesal1 v1.1.0 and W. Mitchell's December 23 uploads, credits Kazuya H (leaps-in-bounds PR #203, December 2, 2026) for the gap-3 non-square theorem, tightens Part I/II wording, and archives scripts/c4_b21_cnf_generators.py reproducing all 37 DIMACS CNFs for R(C_4, B_21) = 32 byte-for-byte. Run `env -i PATH=/usr/bin:/bin python3 -B -OO scripts/verify_all.py` for full clean-room verification."
+  "notes": "Version 1.2.0 reconciles all Part I/II prior art against Luis Boza (DOI 10.5281/zenodo.22086492) and explicitly publishes the genuine new C_4-book theorems already proved in lean/C4OddBooks.lean and lean/C4BookOffset2And4Infinite.lean since v1.0.0. Run `env -i PATH=/usr/bin:/bin python3 -B -OO scripts/verify_all.py` for full clean-room verification."
 }
