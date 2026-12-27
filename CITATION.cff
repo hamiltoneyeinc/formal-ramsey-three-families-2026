@@ -1,23 +1,12 @@
 cff-version: 1.2.0
-message: "If you use these Lean 4 proofs, witnesses, or preprints, please cite this archive."
+message: "If you use this software or formal proof archive, please cite it using the metadata below."
 type: software
 title: "Formal Ramsey Theory Across Three Families: Quadrilateral-Book Exact Closures, Off-Diagonal Book Rigidity, and Copy-Lift Lower Bounds"
-version: "1.2.0"
-date-released: 2026-12-26
-doi: "10.5281/zenodo.25657401"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25574629"
-    description: "Zenodo concept DOI (all versions)"
-  - type: doi
-    value: "10.5281/zenodo.25657401"
-    description: "Zenodo v1.2.0 DOI"
 authors:
-  - family-names: Hamilton
-    given-names: Christopher
-    email: christopherhamiltonresearch@gmail.com
+  - family-names: "Hamilton"
+    given-names: "Christopher"
     orcid: "https://orcid.org/0009-0007-5367-8615"
-    affiliation: "Independent Researcher"
+doi: "10.5281/zenodo.25657401"
+date-released: "2026-12-23"
+url: "https://hamiltoneyeinc.github.io/posts/formal-ramsey-three-families-20261223/"
 repository-code: "https://github.com/hamiltoneyeinc/formal-ramsey-three-families-2026"
-url: "https://doi.org/10.5281/zenodo.25657401"
-license: MIT
